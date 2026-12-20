@@ -6,6 +6,7 @@ git diff --quiet && git diff --cached --quiet || { echo 'Commit local changes fi
 echo "Previous release: $(git rev-parse --short HEAD)"
 bash ops/backup.sh
 git pull --ff-only
+chmod a+r db/seed.sql
 docker compose config -q
 docker compose up -d --build --wait --wait-timeout 180
 docker compose exec -T api alembic current
