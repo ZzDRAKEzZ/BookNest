@@ -1,3 +1,4 @@
+
 import { createContext, useContext, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -15,13 +16,13 @@ type AuthContextValue = {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>({
-    id: "demo-user",
-    name: "Демо-пользователь",
-  });
+  const [user, setUser] = useState<User | null>(null);
 
   function loginAsDemo() {
-    setUser({ id: "demo-user", name: "Демо-пользователь" });
+    setUser({
+      id: "demo-user",
+      name: "Демо-пользователь",
+    });
   }
 
   function logout() {
@@ -39,7 +40,9 @@ export function useAuth() {
   const context = useContext(AuthContext);
 
   if (!context) {
-    throw new Error("useAuth должен использоваться внутри AuthProvider");
+    throw new Error(
+      "useAuth должен использоваться внутри AuthProvider",
+    );
   }
 
   return context;

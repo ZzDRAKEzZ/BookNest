@@ -1,9 +1,9 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import type { Book, Filters } from "../types";
 import { useBooks } from "../hooks/useBooks";
 import { useDebounce } from "../hooks/useDebounce";
-import Header from "../components/Header";
 import FiltersPanel from "../components/FiltersPanel";
 import BookList from "../components/BookList";
 import Wishlist from "../components/Wishlist";
@@ -30,8 +30,22 @@ function readWishlist(): Book[] {
 }
 
 export default function BooksPage() {
-  const [filters, setFilters] = useState<Filters>(initialFilters);
-  const [page, setPage] = useState(1);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const filters: Filters = {
+    query: searchParams.get("q") ?? initialFilters.query,
+    genre: searchParams.get("genre") ?? "",
+    sortBy:
+      (searchParams.get("sort") as Filters["sortBy"]) ??
+      initialFilters.sortBy,
+    availableOnly: searchParams.get("available") === "true",
+  };
+
+  const page = Math.max(
+    1,
+    Number(searchParams.get("page")) || 1,
+  );
+
   const [wishlist, setWishlist] = useState<Book[]>(readWishlist);
 
   const debouncedQuery = useDebounce(filters.query, 350);
@@ -45,7 +59,10 @@ export default function BooksPage() {
   } = useBooks(debouncedQuery, page);
 
   useEffect(() => {
-    localStorage.setItem("booknest-wishlist", JSON.stringify(wishlist));
+    localStorage.setItem(
+      "booknest-wishlist",
+      JSON.stringify(wishlist),
+    );
   }, [wishlist]);
 
   const genres = useMemo(
@@ -75,24 +92,63 @@ export default function BooksPage() {
 
     result.sort((a, b) => {
       if (filters.sortBy === "year") {
-        return (b.first_publish_year ?? 0) -
-          (a.first_publish_year ?? 0);
+        return (
+          (b.first_publish_year ?? 0) -
+          (a.first_publish_year ?? 0)
+        );
       }
 
       if (filters.sortBy === "rating") {
-        return (b.ratings_average ?? 0) -
-          (a.ratings_average ?? 0);
+        return (
+          (b.ratings_average ?? 0) -
+          (a.ratings_average ?? 0)
+        );
       }
 
       return a.title.localeCompare(b.title);
     });
 
     return result;
-  }, [books, filters.genre, filters.availableOnly, filters.sortBy]);
+  }, [
+    books,
+    filters.genre,
+    filters.availableOnly,
+    filters.sortBy,
+  ]);
 
   function updateFilters(nextFilters: Filters) {
-    setFilters(nextFilters);
-    setPage(1);
+    const params = new URLSearchParams(searchParams);
+
+    params.set("q", nextFilters.query);
+
+    if (nextFilters.genre) {
+      params.set("genre", nextFilters.genre);
+    } else {
+      params.delete("genre");
+    }
+
+    params.set("sort", nextFilters.sortBy);
+
+    if (nextFilters.availableOnly) {
+      params.set("available", "true");
+    } else {
+      params.delete("available");
+    }
+
+    params.delete("page");
+    setSearchParams(params);
+  }
+
+  function changePage(nextPage: number) {
+    const params = new URLSearchParams(searchParams);
+
+    if (nextPage > 1) {
+      params.set("page", String(nextPage));
+    } else {
+      params.delete("page");
+    }
+
+    setSearchParams(params);
   }
 
   function toggleWishlist(book: Book) {
@@ -105,8 +161,6 @@ export default function BooksPage() {
 
   return (
     <main className="app">
-      <Header wishlistCount={wishlist.length} />
-
       <FiltersPanel
         filters={filters}
         genres={genres}
@@ -124,7 +178,9 @@ export default function BooksPage() {
         <ErrorBox message={error} onRetry={refetch} />
       )}
 
-      {!loading && !error && books.length === 0 && <EmptyState />}
+      {!loading && !error && books.length === 0 && (
+        <EmptyState />
+      )}
 
       {!loading && !error && books.length > 0 && (
         <>
@@ -144,7 +200,7 @@ export default function BooksPage() {
           <Pagination
             currentPage={page}
             totalPages={Math.max(1, Math.ceil(total / 12))}
-            onPageChange={setPage}
+            onPageChange={changePage}
           />
         </>
       )}
