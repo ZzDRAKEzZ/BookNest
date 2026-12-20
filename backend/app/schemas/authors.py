@@ -1,4 +1,5 @@
 from typing import Annotated
+from pydantic.json_schema import SkipJsonSchema
 from pydantic import Field, ConfigDict, field_validator, BaseModel
 from app.schemas.common import Input, Patch
 
@@ -22,9 +23,11 @@ class AuthorCreate(Clean):
 
 
 class AuthorUpdate(Clean, Patch):
-    model_config = ConfigDict(json_schema_extra={"examples": [{"bio": "Author"}]})
-    name: NAME | None = None
-    bio: BIO | None = None
+    model_config = ConfigDict(
+        json_schema_extra={"minProperties": 1, "examples": [{"bio": "Author"}]}
+    )
+    name: NAME | SkipJsonSchema[None] = None
+    bio: BIO | SkipJsonSchema[None] = None
 
 
 class AuthorRead(BaseModel):

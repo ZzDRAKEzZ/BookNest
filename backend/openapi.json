@@ -783,33 +783,20 @@
       "AuthorUpdate": {
         "properties": {
           "name": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 100,
-                "minLength": 2
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 2,
             "title": "Name"
           },
           "bio": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 1000
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "string",
+            "maxLength": 1000,
             "title": "Bio"
           }
         },
         "additionalProperties": false,
         "type": "object",
+        "minProperties": 1,
         "title": "AuthorUpdate",
         "examples": [
           {
@@ -939,86 +926,45 @@
       "BookUpdate": {
         "properties": {
           "title": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 200,
-                "minLength": 1
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
             "title": "Title"
           },
           "author_id": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "exclusiveMinimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
             "title": "Author Id"
           },
           "genre": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 100,
-                "minLength": 1
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
             "title": "Genre"
           },
           "year": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "maximum": 2100.0,
-                "minimum": 1450.0
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "integer",
+            "maximum": 2100.0,
+            "minimum": 1450.0,
             "title": "Year"
           },
           "isbn": {
-            "anyOf": [
-              {
-                "type": "string",
-                "pattern": "^(?:[0-9]{9}[0-9X]|[0-9]{13})$"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "string",
+            "pattern": "^(?:[0-9]{9}[0-9X]|[0-9]{13})$",
             "title": "Isbn"
           },
           "available": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "boolean",
             "title": "Available"
           }
         },
         "additionalProperties": false,
         "type": "object",
+        "minProperties": 1,
         "title": "BookUpdate",
         "examples": [
           {
-            "year": 1962
+            "available": false
           }
         ]
       },

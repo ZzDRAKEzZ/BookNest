@@ -1,4 +1,5 @@
 from typing import Annotated
+from pydantic.json_schema import SkipJsonSchema
 from pydantic import Field, ConfigDict, field_validator, BaseModel
 from app.schemas.common import Input, Patch
 
@@ -41,13 +42,15 @@ class BookCreate(Clean):
 
 
 class BookUpdate(Clean, Patch):
-    model_config = ConfigDict(json_schema_extra={"examples": [{"year": 1962}]})
-    title: TITLE | None = None
-    author_id: AUTHOR_ID | None = None
-    genre: GENRE | None = None
-    year: YEAR | None = None
-    isbn: ISBN | None = None
-    available: AVAILABLE | None = None
+    model_config = ConfigDict(
+        json_schema_extra={"minProperties": 1, "examples": [{"available": False}]}
+    )
+    title: TITLE | SkipJsonSchema[None] = None
+    author_id: AUTHOR_ID | SkipJsonSchema[None] = None
+    genre: GENRE | SkipJsonSchema[None] = None
+    year: YEAR | SkipJsonSchema[None] = None
+    isbn: ISBN | SkipJsonSchema[None] = None
+    available: AVAILABLE | SkipJsonSchema[None] = None
 
 
 class BookRead(BaseModel):
