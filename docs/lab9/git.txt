@@ -1,0 +1,7 @@
+git check-ignore -v backend/.env backend/.env.lab9
+backend/.gitignore:4:.env*	backend/.env
+backend/.gitignore:4:.env*	backend/.env.lab9
+git log --all --format=%h -- .env backend/.env backend/.env.lab9
+Commits: 0
+git ls-files backend/.env*
+backend/.env.example

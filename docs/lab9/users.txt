@@ -1,0 +1,6 @@
+ id |   role    | is_active | algorithm | hash_length 
+----+-----------+-----------+-----------+-------------
+ 11 | member    | f         | $2b$      |          60
+ 12 | librarian | t         | $2b$      |          60
+(2 rows)
+

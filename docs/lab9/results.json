@@ -1,0 +1,132 @@
+{
+  "register": [
+    "POST /auth/register  →  HTTP 201\n{\n  \"id\": 11,\n  \"email\": \"member@example.org\",\n  \"role\": \"member\"\n}",
+    "POST /auth/register  →  HTTP 201\n{\n  \"id\": 12,\n  \"email\": \"staff@example.org\",\n  \"role\": \"member\"\n}"
+  ],
+  "duplicate": [
+    "POST /auth/register  →  HTTP 409\n{\n  \"detail\": \"Электронная почта занята\"\n}"
+  ],
+  "password": [
+    "POST /auth/register  →  HTTP 422\n{\n  \"detail\": [\n    {\n      \"type\": \"value_error\",\n      \"loc\": [\n        \"body\",\n        \"password\"\n      ],\n      \"msg\": \"Value error, Нужны буквы и цифры, от 8 символов до 72 байт\"\n    }\n  ]\n}"
+  ],
+  "role": [
+    "POST /auth/register  →  HTTP 422\n{\n  \"detail\": [\n    {\n      \"type\": \"extra_forbidden\",\n      \"loc\": [\n        \"body\",\n        \"role\"\n      ],\n      \"msg\": \"Extra inputs are not permitted\"\n    }\n  ]\n}"
+  ],
+  "login": [
+    "POST /auth/token  →  HTTP 200\n{\n  \"response_fields\": [\n    \"access_token\",\n    \"token_type\",\n    \"refresh_token\"\n  ]\n}",
+    "POST /auth/token  →  HTTP 200\n{\n  \"response_fields\": [\n    \"access_token\",\n    \"token_type\",\n    \"refresh_token\"\n  ]\n}"
+  ],
+  "claims": [
+    "{\n  \"sub\": \"11\",\n  \"role\": \"member\",\n  \"iat\": 1797754387,\n  \"exp\": 1797755587,\n  \"type\": \"access\"\n}",
+    "{\n  \"sub\": \"11\",\n  \"role\": \"member\",\n  \"iat\": 1797754387,\n  \"exp\": 1798359187,\n  \"type\": \"refresh\"\n}"
+  ],
+  "refresh": [
+    "POST /auth/refresh  →  HTTP 200\n{\n  \"response_fields\": [\n    \"access_token\",\n    \"token_type\"\n  ]\n}",
+    "GET /auth/me  →  HTTP 200\n{\n  \"id\": 11,\n  \"email\": \"member@example.org\",\n  \"role\": \"member\"\n}"
+  ],
+  "types": [
+    "POST /auth/refresh  →  HTTP 401\n{\n  \"detail\": \"Неверные данные для входа\"\n}",
+    "GET /auth/me  →  HTTP 401\n{\n  \"detail\": \"Неверные данные для входа\"\n}"
+  ],
+  "foreign": [
+    "GET /loans/1  →  HTTP 404\n{\n  \"detail\": \"Выдача не найдена\"\n}",
+    "PATCH /loans/1  →  HTTP 404\n{\n  \"detail\": \"Выдача не найдена\"\n}"
+  ],
+  "owner": [
+    "POST /loans  →  HTTP 403\n{\n  \"detail\": \"Только для себя\"\n}"
+  ],
+  "cors": [
+    "OPTIONS /auth/token  →  HTTP 400\n{\n  \"origin\": \"http://127.0.0.1:5000\",\n  \"allow_origin\": null\n}",
+    "OPTIONS /auth/token  →  HTTP 200\n{\n  \"origin\": \"http://127.0.0.1:5179\",\n  \"allow_origin\": \"http://127.0.0.1:5179\"\n}"
+  ],
+  "failure": [
+    "POST /auth/token  →  HTTP 401\n{\n  \"detail\": \"Неверные данные для входа\"\n}",
+    "POST /auth/token  →  HTTP 401\n{\n  \"detail\": \"Неверные данные для входа\"\n}"
+  ],
+  "limit": [
+    "POST /auth/token  →  HTTP 401\n{\n  \"detail\": \"Неверные данные для входа\"\n}",
+    "POST /auth/token  →  HTTP 429\n{\n  \"detail\": \"Повторите через несколько минут\"\n}"
+  ],
+  "guest/api/v1/books": [
+    "GET /api/v1/books?size=1  →  HTTP 200\n{\n  \"page\": 1,\n  \"size\": 1,\n  \"total\": 30,\n  \"items\": [\n    {\n      \"id\": 1,\n      \"title\": \"Solaris\",\n      \"author_id\": 1,\n      \"genre\": \"Sci-Fi\",\n      \"year\": 1961,\n      \"isbn\": \"9780000000001\",\n      \"available\": true\n    }\n  ]\n}"
+  ],
+  "guest/auth/me": [
+    "GET /auth/me  →  HTTP 401\n{\n  \"detail\": \"Not authenticated\"\n}"
+  ],
+  "guest/api/v1/authors": [
+    "POST /api/v1/authors  →  HTTP 401\n{\n  \"detail\": \"Not authenticated\"\n}"
+  ],
+  "guest/loans": [
+    "POST /loans  →  HTTP 401\n{\n  \"detail\": \"Not authenticated\"\n}",
+    "GET /loans  →  HTTP 401\n{\n  \"detail\": \"Not authenticated\"\n}"
+  ],
+  "guest/loans/1": [
+    "GET /loans/1  →  HTTP 401\n{\n  \"detail\": \"Not authenticated\"\n}"
+  ],
+  "member/api/v1/books": [
+    "GET /api/v1/books?size=1  →  HTTP 200\n{\n  \"page\": 1,\n  \"size\": 1,\n  \"total\": 30,\n  \"items\": [\n    {\n      \"id\": 1,\n      \"title\": \"Solaris\",\n      \"author_id\": 1,\n      \"genre\": \"Sci-Fi\",\n      \"year\": 1961,\n      \"isbn\": \"9780000000001\",\n      \"available\": true\n    }\n  ]\n}"
+  ],
+  "member/auth/me": [
+    "GET /auth/me  →  HTTP 200\n{\n  \"id\": 11,\n  \"email\": \"member@example.org\",\n  \"role\": \"member\"\n}"
+  ],
+  "member/api/v1/authors": [
+    "POST /api/v1/authors  →  HTTP 403\n{\n  \"detail\": \"Недостаточно прав\"\n}"
+  ],
+  "member/loans": [
+    "POST /loans  →  HTTP 201\n{\n  \"id\": 21,\n  \"user_id\": 11,\n  \"book_id\": 1,\n  \"issued_on\": \"2026-12-20\",\n  \"due_on\": \"2027-01-03\",\n  \"returned_on\": null\n}",
+    "GET /loans  →  HTTP 200\n[\n  {\n    \"id\": 21,\n    \"user_id\": 11,\n    \"book_id\": 1,\n    \"issued_on\": \"2026-12-20\",\n    \"due_on\": \"2027-01-03\",\n    \"returned_on\": null\n  }\n]"
+  ],
+  "member/loans/1": [
+    "GET /loans/1  →  HTTP 404\n{\n  \"detail\": \"Выдача не найдена\"\n}"
+  ],
+  "librarian/api/v1/books": [
+    "GET /api/v1/books?size=1  →  HTTP 200\n{\n  \"page\": 1,\n  \"size\": 1,\n  \"total\": 30,\n  \"items\": [\n    {\n      \"id\": 1,\n      \"title\": \"Solaris\",\n      \"author_id\": 1,\n      \"genre\": \"Sci-Fi\",\n      \"year\": 1961,\n      \"isbn\": \"9780000000001\",\n      \"available\": false\n    }\n  ]\n}"
+  ],
+  "librarian/auth/me": [
+    "GET /auth/me  →  HTTP 200\n{\n  \"id\": 12,\n  \"email\": \"staff@example.org\",\n  \"role\": \"librarian\"\n}"
+  ],
+  "librarian/api/v1/authors": [
+    "POST /api/v1/authors  →  HTTP 201\n{\n  \"id\": 6,\n  \"name\": \"New Author\",\n  \"bio\": \"\"\n}"
+  ],
+  "librarian/loans": [
+    "POST /loans  →  HTTP 403\n{\n  \"detail\": \"Недостаточно прав\"\n}",
+    "GET /loans  →  HTTP 200\n[\n  {\n    \"id\": 21,\n    \"user_id\": 11,\n    \"book_id\": 1,\n    \"issued_on\": \"2026-12-20\",\n    \"due_on\": \"2027-01-03\",\n    \"returned_on\": null\n  },\n  {\n    \"id\": 20,\n    \"user_id\": 4,\n    \"book_id\": 20,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-24\",\n    \"returned_on\": null\n  },\n  {\n    \"id\": 19,\n    \"user_id\": 3,\n    \"book_id\": 19,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-23\",\n    \"returned_on\": null\n  },\n  {\n    \"id\": 18,\n    \"user_id\": 2,\n    \"book_id\": 18,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-22\",\n    \"returned_on\": null\n  },\n  {\n    \"id\": 17,\n    \"user_id\": 1,\n    \"book_id\": 17,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-21\",\n    \"returned_on\": null\n  },\n  {\n    \"id\": 16,\n    \"user_id\": 8,\n    \"book_id\": 16,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-20\",\n    \"returned_on\": null\n  },\n  {\n    \"id\": 15,\n    \"user_id\": 7,\n    \"book_id\": 15,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-19\",\n    \"returned_on\": null\n  },\n  {\n    \"id\": 14,\n    \"user_id\": 6,\n    \"book_id\": 14,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-18\",\n    \"returned_on\": null\n  },\n  {\n    \"id\": 13,\n    \"user_id\": 5,\n    \"book_id\": 13,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-17\",\n    \"returned_on\": null\n  },\n  {\n    \"id\": 12,\n    \"user_id\": 4,\n    \"book_id\": 12,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-16\",\n    \"returned_on\": null\n  },\n  {\n    \"id\": 11,\n    \"user_id\": 3,\n    \"book_id\": 11,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-15\",\n    \"returned_on\": null\n  },\n  {\n    \"id\": 10,\n    \"user_id\": 2,\n    \"book_id\": 10,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-14\",\n    \"returned_on\": \"2026-11-28\"\n  },\n  {\n    \"id\": 9,\n    \"user_id\": 1,\n    \"book_id\": 9,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-13\",\n    \"returned_on\": \"2026-11-28\"\n  },\n  {\n    \"id\": 8,\n    \"user_id\": 8,\n    \"book_id\": 8,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-12\",\n    \"returned_on\": \"2026-11-28\"\n  },\n  {\n    \"id\": 7,\n    \"user_id\": 7,\n    \"book_id\": 7,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-11\",\n    \"returned_on\": \"2026-11-28\"\n  },\n  {\n    \"id\": 6,\n    \"user_id\": 6,\n    \"book_id\": 6,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-10\",\n    \"returned_on\": \"2026-11-28\"\n  },\n  {\n    \"id\": 5,\n    \"user_id\": 5,\n    \"book_id\": 5,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-09\",\n    \"returned_on\": \"2026-11-28\"\n  },\n  {\n    \"id\": 4,\n    \"user_id\": 4,\n    \"book_id\": 4,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-08\",\n    \"returned_on\": \"2026-11-28\"\n  },\n  {\n    \"id\": 3,\n    \"user_id\": 3,\n    \"book_id\": 3,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-07\",\n    \"returned_on\": \"2026-11-28\"\n  },\n  {\n    \"id\": 2,\n    \"user_id\": 2,\n    \"book_id\": 2,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-06\",\n    \"returned_on\": \"2026-11-28\"\n  },\n  {\n    \"id\": 1,\n    \"user_id\": 1,\n    \"book_id\": 1,\n    \"issued_on\": \"2026-11-20\",\n    \"due_on\": \"2026-12-05\",\n    \"returned_on\": \"2026-11-28\"\n  }\n]"
+  ],
+  "librarian/loans/1": [
+    "GET /loans/1  →  HTTP 200\n{\n  \"id\": 1,\n  \"user_id\": 1,\n  \"book_id\": 1,\n  \"issued_on\": \"2026-11-20\",\n  \"due_on\": \"2026-12-05\",\n  \"returned_on\": \"2026-11-28\"\n}"
+  ],
+  "matrix": [
+    "role        method path                     expected / actual\nguest       GET    /api/v1/books?size=1     200    200\nguest       GET    /auth/me                 401    401\nguest       POST   /api/v1/authors          401    401\nguest       POST   /loans                   401    401\nguest       GET    /loans/1                 401    401\nguest       GET    /loans                   401    401\nmember      GET    /api/v1/books?size=1     200    200\nmember      GET    /auth/me                 200    200\nmember      POST   /api/v1/authors          403    403\nmember      POST   /loans                   201    201\nmember      GET    /loans/1                 404    404\nmember      GET    /loans                   200    200\nlibrarian   GET    /api/v1/books?size=1     200    200\nlibrarian   GET    /auth/me                 200    200\nlibrarian   POST   /api/v1/authors          201    201\nlibrarian   POST   /loans                   403    403\nlibrarian   GET    /loans/1                 200    200\nlibrarian   GET    /loans                   200    200"
+  ],
+  "return": [
+    "GET /loans/21  →  HTTP 200\n{\n  \"id\": 21,\n  \"user_id\": 11,\n  \"book_id\": 1,\n  \"issued_on\": \"2026-12-20\",\n  \"due_on\": \"2027-01-03\",\n  \"returned_on\": null\n}",
+    "PATCH /loans/21  →  HTTP 200\n{\n  \"id\": 21,\n  \"user_id\": 11,\n  \"book_id\": 1,\n  \"issued_on\": \"2026-12-20\",\n  \"due_on\": \"2027-01-03\",\n  \"returned_on\": \"2026-12-20\"\n}"
+  ],
+  "catalog": [
+    "POST /api/v1/authors  →  HTTP 401\n{\n  \"detail\": \"Not authenticated\"\n}",
+    "POST /api/v1/authors  →  HTTP 403\n{\n  \"detail\": \"Недостаточно прав\"\n}",
+    "PATCH /api/v1/authors/1  →  HTTP 401\n{\n  \"detail\": \"Not authenticated\"\n}",
+    "PATCH /api/v1/authors/1  →  HTTP 403\n{\n  \"detail\": \"Недостаточно прав\"\n}",
+    "DELETE /api/v1/authors/1  →  HTTP 401\n{\n  \"detail\": \"Not authenticated\"\n}",
+    "DELETE /api/v1/authors/1  →  HTTP 403\n{\n  \"detail\": \"Недостаточно прав\"\n}",
+    "POST /api/v1/books  →  HTTP 401\n{\n  \"detail\": \"Not authenticated\"\n}",
+    "POST /api/v1/books  →  HTTP 403\n{\n  \"detail\": \"Недостаточно прав\"\n}",
+    "PATCH /api/v1/books/1  →  HTTP 401\n{\n  \"detail\": \"Not authenticated\"\n}",
+    "PATCH /api/v1/books/1  →  HTTP 403\n{\n  \"detail\": \"Недостаточно прав\"\n}",
+    "DELETE /api/v1/books/1  →  HTTP 401\n{\n  \"detail\": \"Not authenticated\"\n}",
+    "DELETE /api/v1/books/1  →  HTTP 403\n{\n  \"detail\": \"Недостаточно прав\"\n}"
+  ],
+  "edit": [
+    "PATCH /api/v1/authors/6  →  HTTP 200\n{\n  \"id\": 6,\n  \"name\": \"Edited Author\",\n  \"bio\": \"\"\n}",
+    "DELETE /api/v1/authors/6  →  HTTP 204\nnull"
+  ],
+  "book": [
+    "POST /api/v1/books  →  HTTP 201\n{\n  \"id\": 31,\n  \"title\": \"Test edition\",\n  \"author_id\": 1,\n  \"genre\": \"Drama\",\n  \"year\": 2020,\n  \"isbn\": \"123456789X\",\n  \"available\": true\n}",
+    "PATCH /api/v1/books/31  →  HTTP 200\n{\n  \"id\": 31,\n  \"title\": \"Test edition\",\n  \"author_id\": 1,\n  \"genre\": \"Drama\",\n  \"year\": 2021,\n  \"isbn\": \"123456789X\",\n  \"available\": true\n}",
+    "DELETE /api/v1/books/31  →  HTTP 204\nnull"
+  ],
+  "inactive": [
+    "GET /auth/me  →  HTTP 401\n{\n  \"detail\": \"Неверные данные для входа\"\n}",
+    "POST /auth/refresh  →  HTTP 401\n{\n  \"detail\": \"Неверные данные для входа\"\n}"
+  ]
+}
