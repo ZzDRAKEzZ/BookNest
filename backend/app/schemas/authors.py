@@ -1,28 +1,38 @@
+from typing import Annotated
+from pydantic import Field, ConfigDict, field_validator, BaseModel
+from app.schemas.common import Input, Patch
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+NAME = Annotated[str, Field(min_length=2, max_length=100)]
+BIO = Annotated[str, Field(max_length=1000)]
 
 
-class AuthorCreate(BaseModel):
-    name: str = Field(min_length=2, max_length=100)
-    bio: str = Field(default="", max_length=1000)
-
-    @field_validator("name")
+class Clean(Input):
+    @field_validator("name", mode="before", check_fields=False)
     @classmethod
-    def clean_name(cls, value: str) -> str:
-        value = value.strip()
-        if not value:
-            raise ValueError("Имя автора не может быть пустым")
-        return value
+    def normalize(cls, value: object) -> object:
+        return " ".join(value.split()) if isinstance(value, str) else value
 
 
-class AuthorUpdate(BaseModel):
-    name: str | None = Field(default=None, min_length=2, max_length=100)
-    bio: str | None = Field(default=None, max_length=1000)
+class AuthorCreate(Clean):
+    model_config = ConfigDict(
+        json_schema_extra={"examples": [{"name": "Stanislaw Lem", "bio": "Writer"}]}
+    )
+    name: NAME
+    bio: BIO = ""
+
+
+class AuthorUpdate(Clean, Patch):
+    model_config = ConfigDict(json_schema_extra={"examples": [{"bio": "Author"}]})
+    name: NAME | None = None
+    bio: BIO | None = None
 
 
 class AuthorRead(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [{"id": 1, "name": "Stanislaw Lem", "bio": "Writer"}]
+        }
+    )
     id: int
-    name: str
-    bio: str
+    name: NAME
+    bio: BIO

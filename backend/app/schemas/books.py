@@ -1,43 +1,75 @@
+from typing import Annotated
+from pydantic import Field, ConfigDict, field_validator, BaseModel
+from app.schemas.common import Input, Patch
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+TITLE = Annotated[str, Field(min_length=1, max_length=200)]
+AUTHOR_ID = Annotated[int, Field(gt=0)]
+GENRE = Annotated[str, Field(min_length=1, max_length=100)]
+YEAR = Annotated[int, Field(ge=1450, le=2100)]
+ISBN = Annotated[str, Field(pattern=r"^(?:[0-9]{9}[0-9X]|[0-9]{13})$")]
+AVAILABLE = bool
 
 
-class BookCreate(BaseModel):
-    title: str = Field(min_length=1, max_length=200)
-    author_id: int = Field(gt=0)
-    genre: str = Field(min_length=1, max_length=100)
-    year: int = Field(ge=1450, le=2100)
-    available: bool = True
-
-    @field_validator("title", "genre")
+class Clean(Input):
+    @field_validator("isbn", mode="before", check_fields=False)
     @classmethod
-    def clean_text(cls, value: str) -> str:
-        value = value.strip()
-        if not value:
-            raise ValueError("Поле не может быть пустым")
-        return value
+    def normalize(cls, value: object) -> object:
+        return value.strip().upper() if isinstance(value, str) else value
 
 
-class BookUpdate(BaseModel):
-    title: str | None = Field(default=None, min_length=1, max_length=200)
-    author_id: int | None = Field(default=None, gt=0)
-    genre: str | None = Field(default=None, min_length=1, max_length=100)
-    year: int | None = Field(default=None, ge=1450, le=2100)
-    available: bool | None = None
+class BookCreate(Clean):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "title": "Solaris",
+                    "author_id": 1,
+                    "genre": "Sci-Fi",
+                    "year": 1961,
+                    "isbn": "9780156837505",
+                    "available": True,
+                }
+            ]
+        }
+    )
+    title: TITLE
+    author_id: AUTHOR_ID
+    genre: GENRE
+    year: YEAR
+    isbn: ISBN
+    available: AVAILABLE = True
 
-    @model_validator(mode="after")
-    def check_update(self):
-        if not self.model_fields_set:
-            raise ValueError("Нужно указать хотя бы одно поле")
-        return self
+
+class BookUpdate(Clean, Patch):
+    model_config = ConfigDict(json_schema_extra={"examples": [{"year": 1962}]})
+    title: TITLE | None = None
+    author_id: AUTHOR_ID | None = None
+    genre: GENRE | None = None
+    year: YEAR | None = None
+    isbn: ISBN | None = None
+    available: AVAILABLE | None = None
 
 
 class BookRead(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "id": 1,
+                    "title": "Solaris",
+                    "author_id": 1,
+                    "genre": "Sci-Fi",
+                    "year": 1961,
+                    "isbn": "9780156837505",
+                    "available": True,
+                }
+            ]
+        }
+    )
     id: int
-    title: str
-    author_id: int
-    genre: str
-    year: int
-    available: bool
+    title: TITLE
+    author_id: AUTHOR_ID
+    genre: GENRE
+    year: YEAR
+    isbn: ISBN
+    available: AVAILABLE
