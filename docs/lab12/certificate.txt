@@ -1,0 +1,6 @@
+subject=CN = trycloudflare.com
+issuer=C = US, O = Google Trust Services, CN = WE1
+notBefore=Dec  3 22:13:51 2026 GMT
+notAfter=Mar  3 23:00:34 2027 GMT
+X509v3 Subject Alternative Name:
+    DNS:trycloudflare.com, DNS:*.trycloudflare.com

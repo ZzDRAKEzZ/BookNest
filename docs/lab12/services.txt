@@ -1,0 +1,4 @@
+NAME                         IMAGE                      COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+booknest12-rehearsal-api-1   booknest12-rehearsal-api   "python container_st…"   api       15 seconds ago       Up 14 seconds (healthy)
+booknest12-rehearsal-db-1    postgres:17-alpine         "docker-entrypoint.s…"   db        About a minute ago   Up About a minute (healthy)   5432/tcp
+booknest12-rehearsal-web-1   booknest12-rehearsal-web   "/docker-entrypoint.…"   web       15 seconds ago       Up 8 seconds (healthy)        127.0.0.1:8122->80/tcp

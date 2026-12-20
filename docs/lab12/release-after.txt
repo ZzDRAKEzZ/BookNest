@@ -1,0 +1,2 @@
+56e021c feat(web): enable gzip and apply security headers on the public entrypoint
+        <p>© 2026 BookNest · Электронная библиотека</p>

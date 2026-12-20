@@ -1,0 +1,2 @@
+2a24327 feat(ops): isolate deployment secrets and automate backup and restore checks
+        <p>© 2026 BookNest. Каталог книг.</p>

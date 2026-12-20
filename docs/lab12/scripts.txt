@@ -1,0 +1,6 @@
+ops/backup.sh syntax OK
+ops/demo.sh syntax OK
+ops/enable-tls.sh syntax OK
+ops/init-env.sh syntax OK
+ops/update.sh syntax OK
+ops/verify-restore.sh syntax OK

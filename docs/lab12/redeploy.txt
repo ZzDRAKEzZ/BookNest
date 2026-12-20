@@ -1,0 +1,14 @@
+ Container booknest12-rehearsal-web-1  Started
+ Container booknest12-rehearsal-db-1  Waiting
+ Container booknest12-rehearsal-api-1  Waiting
+ Container booknest12-rehearsal-web-1  Waiting
+ Container booknest12-rehearsal-db-1  Healthy
+ Container booknest12-rehearsal-api-1  Healthy
+ Container booknest12-rehearsal-web-1  Healthy
+003 (head)
+NAME                         IMAGE                      COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+booknest12-rehearsal-api-1   booknest12-rehearsal-api   "python container_st…"   api       20 seconds ago   Up 15 seconds (healthy)
+booknest12-rehearsal-db-1    postgres:17-alpine         "docker-entrypoint.s…"   db        4 minutes ago    Up 4 minutes (healthy)    5432/tcp
+booknest12-rehearsal-web-1   booknest12-rehearsal-web   "/docker-entrypoint.…"   web       17 seconds ago   Up 9 seconds (healthy)    127.0.0.1:8122->80/tcp
+{"status":"ok"}
+Current release: 56e021c

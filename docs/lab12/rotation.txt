@@ -1,0 +1,3 @@
+/booknest12-rehearsal-api-1 healthy unless-stopped {"Type":"json-file","Config":{"max-file":"3","max-size":"10m"}} {}
+/booknest12-rehearsal-web-1 healthy unless-stopped {"Type":"json-file","Config":{"max-file":"3","max-size":"10m"}} {"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8122"}]}
+/booknest12-rehearsal-db-1 healthy unless-stopped {"Type":"json-file","Config":{"max-file":"3","max-size":"10m"}} {}

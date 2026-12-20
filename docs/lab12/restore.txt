@@ -1,0 +1,20 @@
+Restoring into new database restore_verify_d9ec74a2f2ad92f4
+        current_database         | version_num
+---------------------------------+-------------
+ restore_verify_d9ec74a2f2ad92f4 | 003
+(1 row)
+
+ authors | books | users | loans
+---------+-------+-------+-------
+       5 |    31 |    12 |    20
+(1 row)
+
+authors: identical rows
+books: identical rows
+genres: identical rows
+book_genres: identical rows
+users: identical rows
+profiles: identical rows
+loans: identical rows
+alembic_version: identical rows
+Restore OK. Dropping only the temporary verification database.

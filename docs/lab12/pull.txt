@@ -1,0 +1,11 @@
+Previous release: 2a24327
+/var/backups/booknest12-rehearsal/booknest-20261220T094028140768595.dump
+   2a24327..56e021c  lab-12/deploy -> origin/lab-12/deploy
+Updating 2a24327..56e021c
+Fast-forward
+ booknest-react/nginx.conf                | 11 ++++++++
+ booknest-react/src/components/Layout.tsx |  3 ++-
+ ops/enable-tls.sh                        | 44 ++++++++++++++++++++++++++++++++
+ ops/nginx.conf.in                        | 43 +++++++++++++++++++++++++++++++
+ ops/update.sh                            | 17 ++++++++++++
+ 5 files changed, 117 insertions(+), 1 deletion(-)
