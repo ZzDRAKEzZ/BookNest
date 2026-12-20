@@ -11,10 +11,14 @@ from app.models import User
 
 class AuthSettings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=(".env", ".env.lab9"), extra="ignore", hide_input_in_errors=True
+        env_file=".env.integration", extra="ignore", hide_input_in_errors=True
     )
     secret_key: SecretStr = Field(min_length=32)
-    cookie_secure: bool = True
+    cookie_secure: bool
+    api_host: str
+    api_port: int = Field(ge=1, le=65535)
+    access_seconds: int = Field(ge=1, le=1800)
+    cors_origins: list[str]
 
 
 settings = AuthSettings()
@@ -34,7 +38,11 @@ def invalid() -> HTTPException:
 
 def create_token(user: User, kind: Kind) -> str:
     now = datetime.now(timezone.utc)
-    ttl = timedelta(minutes=20) if kind == "access" else timedelta(days=7)
+    ttl = (
+        timedelta(seconds=settings.access_seconds)
+        if kind == "access"
+        else timedelta(days=7)
+    )
     return jwt.encode(
         dict(sub=str(user.id), role=user.role, iat=now, exp=now + ttl, type=kind),
         settings.secret_key.get_secret_value(),

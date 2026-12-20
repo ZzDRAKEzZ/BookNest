@@ -1,7 +1,7 @@
 https://{$BOOKNEST_HOST} {
     @api path /api/* /auth/* /loans /loans/* /health
     handle @api {
-        reverse_proxy 127.0.0.1:8829
+        reverse_proxy {$API_UPSTREAM}
     }
     handle {
         root * ./booknest-react/dist

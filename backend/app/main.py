@@ -1,7 +1,4 @@
-import logging
-from time import perf_counter
-from fastapi import FastAPI, Request, Response
-from starlette.middleware.base import RequestResponseEndpoint
+from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import HTMLResponse
@@ -36,20 +33,6 @@ async def docs() -> HTMLResponse:
         swagger_css_url="/assets/swagger-ui.css",
         swagger_favicon_url="/assets/favicon-16x16.png",
     )
-
-
-@app.middleware("http")
-async def log_request(request: Request, call_next: RequestResponseEndpoint) -> Response:
-    start = perf_counter()
-    response = await call_next(request)
-    logging.getLogger("uvicorn.error").info(
-        "%s %s %s %.2f ms",
-        request.method,
-        request.url.path,
-        response.status_code,
-        (perf_counter() - start) * 1000,
-    )
-    return response
 
 
 @app.get(
