@@ -1,52 +1,67 @@
-import { useAuth } from "../contexts/useAuth";
+import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import type { BookFormData } from "../schemas/bookSchema";
-
+import { api } from "../api/client";
+import type { Edition, Author } from "../api/booksApi";
+import { useAuth } from "../contexts/useAuth";
 export default function BookDetailsPage() {
-  const { user } = useAuth();
   const { bookId } = useParams();
+  const { user } = useAuth();
+  const [book, setBook] = useState<(Edition & { author: string }) | null>(null);
+  const [problem, setProblem] = useState("");
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    const c = new AbortController();
 
-  const books = JSON.parse(
-    localStorage.getItem("booknest_custom_books") || "[]",
-  ) as BookFormData[];
-
-  const index = Number(bookId);
-  const book = books[index];
-
-  if (!book || !Number.isInteger(index) || index < 0) {
-    return (
-      <main className="app">
-        <h1>Книга не найдена</h1>
-        <Link to="/books">Вернуться в каталог</Link>
-      </main>
-    );
-  }
-
+    async function load() {
+      const b = await api<Edition>(
+        "/api/v1/books/" + encodeURIComponent(bookId ?? ""),
+        { signal: c.signal },
+      );
+      const a = await api<Author>("/api/v1/authors/" + b.author_id, {
+        signal: c.signal,
+      });
+      if (!c.signal.aborted) setBook({ ...b, author: a.name });
+    }
+    load().catch((e) => {
+      if (!c.signal.aborted) setProblem(e.message);
+    });
+    return () => c.abort();
+  }, [bookId, retry]);
   return (
-    <main className="app">
-      <h1>{book.title}</h1>
-      <p>
-        <strong>Автор:</strong> {book.author}
-      </p>
-      <p>
-        <strong>Жанр:</strong>{" "}
-        {book.genre === "Другое" ? book.customGenre : book.genre}
-      </p>
-      <p>
-        <strong>Год:</strong> {book.year}
-      </p>
-      <p>
-        <strong>Страниц:</strong> {book.pages}
-      </p>
-      <p>
-        <strong>Описание:</strong> {book.description}
-      </p>
-
-      {user?.role === "librarian" && (
-        <Link to={`/books/${index}/edit`}>Редактировать книгу</Link>
-      )}
-      <br />
+    <main className="library">
       <Link to="/books">Вернуться в каталог</Link>
+      {problem ? (
+        <>
+          <p role="alert">{problem}</p>
+          <button
+            onClick={() => {
+              setProblem("");
+              setBook(null);
+              setRetry((r) => r + 1);
+            }}
+          >
+            Повторить
+          </button>
+        </>
+      ) : !book ? (
+        <p role="status">Загрузка…</p>
+      ) : (
+        <>
+          <h1>{book.title}</h1>
+          <p>
+            {book.author} · {book.year} · {book.genre}
+          </p>
+          <p>ISBN {book.isbn}</p>
+          <p>{book.available ? "Доступна" : "На руках"}</p>
+          {user?.role === "librarian" ? (
+            <Link to={"/books/" + book.id + "/edit"}>Редактировать книгу</Link>
+          ) : (
+            <Link to={"/library?q=" + encodeURIComponent(book.title)}>
+              Перейти к выдаче
+            </Link>
+          )}
+        </>
+      )}
     </main>
   );
 }

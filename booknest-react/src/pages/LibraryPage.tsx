@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom";
 import { useState, useEffect, type FormEvent } from "react";
 import { api } from "../api/client";
 import { useAuth } from "../contexts/useAuth";
@@ -21,6 +22,9 @@ type Page<T> = { items: T[]; total: number };
 export default function LibraryPage() {
   const { user, loading } = useAuth();
   const staff = user?.role === "librarian";
+  const [params, setParams] = useSearchParams();
+  const [problem, setProblem] = useState("");
+  const [pending, setPending] = useState(true);
   const [books, setBooks] = useState<Book[]>([]);
   const [authors, setAuthors] = useState<{ id: number; name: string }[]>([]);
   const [loans, setLoans] = useState<Loan[]>([]);
@@ -28,9 +32,10 @@ export default function LibraryPage() {
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const [version, setVersion] = useState(0);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(params.get("q") ?? "");
   useEffect(() => {
     let live = true;
+
     async function pages<T>(name: string) {
       const rows: T[] = [];
       for (let page = 1; ; page++) {
@@ -52,15 +57,26 @@ export default function LibraryPage() {
           setBooks(b);
           setAuthors(a);
           setLoans(l);
+          if (staff && params.has("new")) setEdit({});
+          if (staff && params.has("edit")) {
+            const found = b.find(
+              (row) => row.id === Number(params.get("edit")),
+            );
+            if (found) setEdit(found);
+            else setProblem("Книга не найдена");
+          }
         }
       })
       .catch((e) => {
-        if (live) setMsg(e.message);
+        if (live) setProblem(e.message);
+      })
+      .finally(() => {
+        if (live) setPending(false);
       });
     return () => {
       live = false;
     };
-  }, [user, version]);
+  }, [user, version, params, staff]);
   async function act(
     path: string,
     method: string,
@@ -73,6 +89,10 @@ export default function LibraryPage() {
       await api(path, { method, body: JSON.stringify(body) });
       setMsg(message);
       setEdit(null);
+      if (params.has("new") || params.has("edit"))
+        setParams({}, { replace: true });
+      setProblem("");
+      setPending(true);
       setVersion((v) => v + 1);
     } catch (e) {
       setMsg(e instanceof Error ? e.message : "Ошибка операции");
@@ -90,7 +110,23 @@ export default function LibraryPage() {
       "Книга сохранена",
     );
   }
-  if (loading) return <p>Загрузка…</p>;
+  if (problem)
+    return (
+      <main className="library">
+        <p role="alert">{problem}</p>
+        <button
+          onClick={() => {
+            setParams({});
+            setProblem("");
+            setPending(true);
+            setVersion((v) => v + 1);
+          }}
+        >
+          Повторить
+        </button>
+      </main>
+    );
+  if (pending || loading) return <p>Загрузка…</p>;
   return (
     <main className="library">
       <div className="line">
@@ -132,7 +168,13 @@ export default function LibraryPage() {
             />
           </label>
           <button disabled={busy}>Сохранить</button>
-          <button type="button" onClick={() => setEdit(null)}>
+          <button
+            type="button"
+            onClick={() => {
+              setEdit(null);
+              setParams({}, { replace: true });
+            }}
+          >
             Отмена
           </button>
         </form>
@@ -142,6 +184,7 @@ export default function LibraryPage() {
           <summary>
             {staff ? "Все выдачи" : "Мои выдачи"} · {loans.length}
           </summary>
+          {loans.length === 0 && <p>Выдач пока нет</p>}
           {loans.map((l) => (
             <div className="line" key={l.id}>
               <strong>
@@ -180,6 +223,9 @@ export default function LibraryPage() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
+      {!books.some((b) =>
+        b.title.toLowerCase().includes(query.toLowerCase()),
+      ) && <p>Книги не найдены</p>}
       {books
         .filter((b) => b.title.toLowerCase().includes(query.toLowerCase()))
         .map((b) => (

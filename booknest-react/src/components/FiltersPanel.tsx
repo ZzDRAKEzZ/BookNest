@@ -1,4 +1,3 @@
-
 import type { Filters, SortOption } from "../types";
 import Button from "./Button";
 
@@ -15,10 +14,7 @@ export default function FiltersPanel({
   onFiltersChange,
   onReset,
 }: FiltersPanelProps) {
-  function updateFilter<K extends keyof Filters>(
-    key: K,
-    value: Filters[K],
-  ) {
+  function updateFilter<K extends keyof Filters>(key: K, value: Filters[K]) {
     onFiltersChange({
       ...filters,
       [key]: value,
@@ -28,12 +24,12 @@ export default function FiltersPanel({
   return (
     <section className="filters-panel" aria-label="Поиск и фильтры">
       <label>
-        Поиск по названию или автору
+        Поиск по названию
         <input
           type="search"
           value={filters.query}
           onChange={(event) => updateFilter("query", event.target.value)}
-          placeholder="Например, Мастер и Маргарита"
+          placeholder="Например, Solaris"
         />
       </label>
 
@@ -62,7 +58,7 @@ export default function FiltersPanel({
         >
           <option value="title">По названию</option>
           <option value="year">По году</option>
-          <option value="rating">По рейтингу</option>
+          <option value="id">Сначала новые</option>
         </select>
       </label>
 

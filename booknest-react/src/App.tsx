@@ -1,3 +1,4 @@
+import { loginURL } from "./api/client";
 import LibraryPage from "./pages/LibraryPage";
 import "./account.css";
 import type { ReactNode } from "react";
@@ -23,7 +24,7 @@ function RequireAuth({
   if (loading) return <p>Загрузка…</p>;
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to={loginURL()} replace />;
   }
 
   if (staff && user.role !== "librarian")

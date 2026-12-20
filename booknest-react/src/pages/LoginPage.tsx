@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/useAuth";
-import { api } from "../api/client";
+import { api, destination } from "../api/client";
 export default function LoginPage({
   register = false,
 }: {
@@ -25,7 +25,7 @@ export default function LoginPage({
           body: JSON.stringify({ email, password }),
         });
       await login(email, password);
-      go("/library", { replace: true });
+      go(destination(location.search), { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Ошибка входа");
     } finally {
@@ -68,7 +68,7 @@ export default function LoginPage({
           {busy ? "Подождите…" : register ? "Создать аккаунт" : "Войти"}
         </button>
       </form>
-      <Link to={register ? "/login" : "/register"}>
+      <Link to={(register ? "/login" : "/register") + location.search}>
         {register ? "Уже есть аккаунт? Войти" : "Зарегистрироваться"}
       </Link>
     </main>

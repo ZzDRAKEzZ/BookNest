@@ -1,5 +1,4 @@
-
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import type { Book, Filters } from "../types";
 import { useBooks } from "../hooks/useBooks";
@@ -14,7 +13,7 @@ import ErrorBox from "../components/ErrorBox";
 import "../App.css";
 
 const initialFilters: Filters = {
-  query: "fantasy",
+  query: "",
   genre: "",
   sortBy: "title",
   availableOnly: false,
@@ -36,86 +35,29 @@ export default function BooksPage() {
     query: searchParams.get("q") ?? initialFilters.query,
     genre: searchParams.get("genre") ?? "",
     sortBy:
-      (searchParams.get("sort") as Filters["sortBy"]) ??
-      initialFilters.sortBy,
+      (searchParams.get("sort") as Filters["sortBy"]) ?? initialFilters.sortBy,
     availableOnly: searchParams.get("available") === "true",
   };
 
-  const page = Math.max(
-    1,
-    Number(searchParams.get("page")) || 1,
-  );
+  const page = Math.max(1, Number(searchParams.get("page")) || 1);
 
   const [wishlist, setWishlist] = useState<Book[]>(readWishlist);
 
   const debouncedQuery = useDebounce(filters.query, 350);
 
-  const {
-    books,
-    total,
-    loading,
-    error,
-    refetch,
-  } = useBooks(debouncedQuery, page);
-
-  useEffect(() => {
-    localStorage.setItem(
-      "booknest-wishlist",
-      JSON.stringify(wishlist),
-    );
-  }, [wishlist]);
-
-  const genres = useMemo(
-    () =>
-      [...new Set(books.flatMap((book) => book.subject ?? []))]
-        .sort()
-        .slice(0, 30),
-    [books],
+  const { books, genres, total, loading, error, refetch } = useBooks(
+    debouncedQuery,
+    page,
+    filters.genre,
+    filters.sortBy,
+    filters.availableOnly,
   );
 
-  const visibleBooks = useMemo(() => {
-    let result = [...books];
+  useEffect(() => {
+    localStorage.setItem("booknest-wishlist", JSON.stringify(wishlist));
+  }, [wishlist]);
 
-    if (filters.genre) {
-      result = result.filter((book) =>
-        book.subject?.includes(filters.genre),
-      );
-    }
-
-    if (filters.availableOnly) {
-      result = result.filter(
-        (book) =>
-          book.available === true ||
-          book.availability?.available === true,
-      );
-    }
-
-    result.sort((a, b) => {
-      if (filters.sortBy === "year") {
-        return (
-          (b.first_publish_year ?? 0) -
-          (a.first_publish_year ?? 0)
-        );
-      }
-
-      if (filters.sortBy === "rating") {
-        return (
-          (b.ratings_average ?? 0) -
-          (a.ratings_average ?? 0)
-        );
-      }
-
-      return a.title.localeCompare(b.title);
-    });
-
-    return result;
-  }, [
-    books,
-    filters.genre,
-    filters.availableOnly,
-    filters.sortBy,
-  ]);
-
+  const visibleBooks = books;
   function updateFilters(nextFilters: Filters) {
     const params = new URLSearchParams(searchParams);
 
@@ -174,13 +116,9 @@ export default function BooksPage() {
 
       {loading && <Spinner />}
 
-      {!loading && error && (
-        <ErrorBox message={error} onRetry={refetch} />
-      )}
+      {!loading && error && <ErrorBox message={error} onRetry={refetch} />}
 
-      {!loading && !error && books.length === 0 && (
-        <EmptyState />
-      )}
+      {!loading && !error && books.length === 0 && <EmptyState />}
 
       {!loading && !error && books.length > 0 && (
         <>
@@ -205,10 +143,7 @@ export default function BooksPage() {
         </>
       )}
 
-      <Wishlist
-        books={wishlist}
-        onToggleWishlist={toggleWishlist}
-      />
+      <Wishlist books={wishlist} onToggleWishlist={toggleWishlist} />
     </main>
   );
 }

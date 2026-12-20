@@ -1,7 +1,6 @@
-
 export type LoadStatus = "idle" | "loading" | "success" | "empty" | "error";
 
-export type SortOption = "title" | "year" | "rating";
+export type SortOption = "title" | "year" | "id";
 
 export interface Book {
   key: string;
@@ -20,6 +19,7 @@ export interface Book {
 export interface BooksResponse {
   docs: Book[];
   numFound: number;
+  genres: string[];
 }
 
 export interface ApiError {

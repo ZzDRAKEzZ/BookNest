@@ -1,8 +1,10 @@
 import { NavLink, Outlet } from "react-router-dom";
+import { useState } from "react";
 import Header from "./Header";
 import { useAuth } from "../contexts/useAuth";
 
 export default function Layout() {
+  const [problem, setProblem] = useState("");
   const { user, logout } = useAuth();
 
   return (
@@ -14,17 +16,21 @@ export default function Layout() {
         <NavLink to="/wishlist">Избранное</NavLink>
         <NavLink to="/library">Библиотека</NavLink>
         {user?.role === "librarian" && (
-          <NavLink to="/books/new">Локальная книга</NavLink>
+          <NavLink to="/books/new">Добавить книгу</NavLink>
         )}
         <NavLink to="/login">{user ? "Аккаунт" : "Войти"}</NavLink>
 
         {user && (
-          <button type="button" onClick={logout}>
+          <button
+            type="button"
+            onClick={() => logout().catch((e) => setProblem(e.message))}
+          >
             Выйти
           </button>
         )}
       </nav>
 
+      {problem && <p role="alert">{problem}</p>}
       <Outlet />
 
       <footer className="footer">
