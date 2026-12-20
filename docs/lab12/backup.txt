@@ -1,0 +1,21 @@
+-rw------- 1 root root 18K Dec 20 14:39 /var/backups/booknest12-rehearsal/booknest-20261220T093908907686626.dump
+;
+; Archive created at 2026-12-20 09:39:09 UTC
+;     dbname: booknest
+;     TOC Entries: 51
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 17.12
+;     Dumped by pg_dump version: 17.12
+;
+;
+; Selected TOC Entries:
+;
+217; 1259 16390 TABLE public alembic_version booknest
+219; 1259 16396 TABLE public authors booknest
+218; 1259 16395 SEQUENCE public authors_id_seq booknest
+224; 1259 16432 TABLE public book_genres booknest
+221; 1259 16406 TABLE public books booknest

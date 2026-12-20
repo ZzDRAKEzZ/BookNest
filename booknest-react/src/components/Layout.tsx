@@ -34,8 +34,9 @@ export default function Layout() {
       <Outlet />
 
       <footer className="footer">
-        <p>© 2026 BookNest. Каталог книг.</p>
+        <p>© 2026 BookNest · Электронная библиотека</p>
       </footer>
     </>
   );
 }
+

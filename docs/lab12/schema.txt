@@ -1,0 +1,18 @@
+              List of relations
+ Schema |      Name       | Type  |  Owner
+--------+-----------------+-------+----------
+ public | alembic_version | table | booknest
+ public | authors         | table | booknest
+ public | book_genres     | table | booknest
+ public | books           | table | booknest
+ public | genres          | table | booknest
+ public | loans           | table | booknest
+ public | profiles        | table | booknest
+ public | users           | table | booknest
+(8 rows)
+
+ version_num
+-------------
+ 003
+(1 row)
+

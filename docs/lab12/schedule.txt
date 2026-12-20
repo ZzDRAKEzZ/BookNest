@@ -1,0 +1,4 @@
+Normalized form: *-*-* 03:15:00 UTC
+    Next elapse: Mon 2026-12-21 08:15:00 +05
+       (in UTC): Mon 2026-12-21 03:15:00 UTC
+       From now: 17h left

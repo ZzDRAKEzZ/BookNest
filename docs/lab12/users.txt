@@ -1,0 +1,6 @@
+            email            |   role    | is_active
+-----------------------------+-----------+-----------
+ librarian.lab12@example.org | librarian | t
+ reader.lab12@example.org    | member    | t
+(2 rows)
+
