@@ -92,4 +92,3 @@ async def list_books(
 ) -> Row:
     db.authors.get(id)
     return books.search(db, p, q, genre, available_only, sort, id)
-
