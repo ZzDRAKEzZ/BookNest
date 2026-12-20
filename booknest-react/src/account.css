@@ -1,0 +1,101 @@
+.account,
+.library {
+  margin: 30px auto;
+  text-align: left;
+  color: var(--text);
+  padding: 24px;
+  box-sizing: border-box;
+}
+.account {
+  max-width: 470px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.library {
+  max-width: 960px;
+}
+.account h1,
+.library h1 {
+  font-size: 1.7rem;
+  letter-spacing: -0.04em;
+  margin: 10px 0 18px;
+  color: var(--text-h);
+}
+.account form,
+.library form {
+  display: grid;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+.account input,
+.library input,
+.library select {
+  display: block;
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--text-h);
+  background: var(--bg);
+  margin-top: 5px;
+}
+.account button,
+.library button {
+  background: #7027b7;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+}
+.library .line {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.library .line > :first-child {
+  margin-right: auto;
+}
+.library strong {
+  color: var(--text-h);
+}
+.library details,
+.library [role="status"] {
+  background: var(--accent-bg);
+  border-radius: 12px;
+  margin: 16px 0;
+  padding: 16px;
+}
+.library summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.account [role="alert"] {
+  color: #ce354f;
+}
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  align-items: center;
+}
+.main-nav a,
+.account a {
+  color: var(--accent);
+}
+@media (max-width: 600px) {
+  .library {
+    padding: 12px;
+  }
+  .account {
+    margin: 15px;
+  }
+}

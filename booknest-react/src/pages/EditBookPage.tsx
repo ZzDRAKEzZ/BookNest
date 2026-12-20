@@ -23,11 +23,11 @@ export default function EditBookPage() {
   }
 
   function handleSubmit(data: BookFormData) {
-    books[index] = data;
+    const updated = books.map((entry,i)=>i===index?data:entry);
 
     localStorage.setItem(
       "booknest_custom_books",
-      JSON.stringify(books)
+      JSON.stringify(updated)
     );
 
     alert("Изменения сохранены!");

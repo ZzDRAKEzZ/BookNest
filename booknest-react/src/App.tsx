@@ -1,3 +1,5 @@
+import LibraryPage from "./pages/LibraryPage";
+import "./account.css";
 import type { ReactNode } from "react";
 import { Routes, Route, Navigate, Link } from "react-router-dom";
 
@@ -8,15 +10,24 @@ import BookDetailsPage from "./pages/BookDetailsPage";
 import WishlistPage from "./pages/WishlistPage";
 import LoginPage from "./pages/LoginPage";
 import Layout from "./components/Layout";
-import { useAuth } from "./contexts/AuthContext";
+import { useAuth } from "./contexts/useAuth";
 
-function ProtectedRoute({ children }: { children: ReactNode }) {
-  const { user } = useAuth();
+function RequireAuth({
+  children,
+  staff = false,
+}: {
+  children: ReactNode;
+  staff?: boolean;
+}) {
+  const { user, loading } = useAuth();
+  if (loading) return <p>Загрузка…</p>;
 
   if (!user) {
     return <Navigate to="/login" replace />;
   }
 
+  if (staff && user.role !== "librarian")
+    return <Navigate to="/library" replace />;
   return children;
 }
 
@@ -34,50 +45,45 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route
-          path="/"
-          element={<Navigate to="/books" replace />}
-        />
+        <Route path="/register" element={<LoginPage register />} />
+        <Route path="/library" element={<LibraryPage />} />
+        <Route path="/" element={<Navigate to="/books" replace />} />
 
-        <Route
-          path="/books"
-          element={<BooksPage />}
-        />
+        <Route path="/books" element={<BooksPage />} />
 
         <Route
           path="/books/new"
-          element={<AddBookPage />}
-        />
-
-        <Route
-          path="/books/:bookId/edit"
-          element={<EditBookPage />}
-        />
-
-        <Route
-          path="/books/:bookId"
-          element={<BookDetailsPage />}
-        />
-
-        <Route
-          path="/wishlist"
           element={
-            <ProtectedRoute>
-              <WishlistPage />
-            </ProtectedRoute>
+            <RequireAuth staff>
+              <AddBookPage />
+            </RequireAuth>
           }
         />
 
         <Route
-          path="/login"
-          element={<LoginPage />}
+          path="/books/:bookId/edit"
+          element={
+            <RequireAuth staff>
+              <EditBookPage />
+            </RequireAuth>
+          }
         />
+
+        <Route path="/books/:bookId" element={<BookDetailsPage />} />
+
+        <Route
+          path="/wishlist"
+          element={
+            <RequireAuth>
+              <WishlistPage />
+            </RequireAuth>
+          }
+        />
+
+        <Route path="/login" element={<LoginPage />} />
       </Route>
 
-      <Route
-        path="*"
-        element={<NotFoundPage />}
-      />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

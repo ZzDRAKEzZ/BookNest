@@ -6,6 +6,7 @@ import {
   type BookFormData,
 } from "../schemas/bookSchema";
 
+const currentYear = new Date().getFullYear();
 interface BookFormProps {
   initialData?: Partial<BookFormData>;
   onSubmit: (data: BookFormData) => void | Promise<void>;
@@ -33,7 +34,7 @@ export default function BookForm({ initialData, onSubmit }: BookFormProps) {
       author: "",
       genre: "",
       customGenre: "",
-      year: new Date().getFullYear(),
+      year: currentYear,
       pages: 1,
       description: "",
       ...initialData,
@@ -46,7 +47,7 @@ export default function BookForm({ initialData, onSubmit }: BookFormProps) {
       author: "",
       genre: "",
       customGenre: "",
-      year: new Date().getFullYear(),
+      year: currentYear,
       pages: 1,
       description: "",
       ...initialData,
