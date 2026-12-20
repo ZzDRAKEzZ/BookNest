@@ -1,0 +1,4 @@
+GET /api/v1/books/0  →  HTTP 404
+X-Request-ID: 25c05c1e4ee04bc9933bd8c6c7ea3666
+
+INFO:     request_id=25c05c1e4ee04bc9933bd8c6c7ea3666 GET /api/v1/books/0 404 35.79 ms

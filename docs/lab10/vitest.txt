@@ -1,0 +1,11 @@
+> booknest-react@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 ./booknest-react
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  13:38:19
+   Duration  8.63s (environment 49%, import 24%, tests 19%, transform 8%)
