@@ -20,3 +20,12 @@ requests.json — последовательность [метод, путь о�
     .\.venv\Scripts\python.exe -c "from app.main import app;import json;json.dump(app.openapi(),open('openapi.json','w'),indent=2)"
 
 Create задаёт обязательные поля при создании. Update допускает часть полей, exclude_unset сохраняет остальные. Read включает серверный id. Репозиторий также возвращает _revision, но response_model фильтрует его перед отправкой. Без фильтрации клиент увидел бы счётчик изменений.
+
+### Повторная проверка Swagger
+
+Для проверки в установленном Google Chrome из backend выполните
+
+    .\.venv\Scripts\python.exe -m pip install playwright==1.66.1
+    .\.venv\Scripts\python.exe check_swagger.py
+
+Сценарий запускает отдельный Uvicorn на свободном локальном порту, выполняет восемь запросов через Swagger UI и обновляет PNG в docs/lab7. После проверок тестовый сервер останавливается. Для запуска API Playwright не требуется.
