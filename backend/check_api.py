@@ -14,7 +14,7 @@ def run(port: int) -> None:
         try:
             with urlopen(base + "/openapi.json", timeout=2) as response:
                 assert json.load(response) == json.loads(
-                    Path("openapi.json").read_text()
+                    Path("openapi.json").read_text(encoding="utf-8")
                 )
             break
         except URLError:
@@ -22,7 +22,7 @@ def run(port: int) -> None:
     else:
         raise RuntimeError("Startup failed")
     for i, (method, path, code, *body) in enumerate(
-        json.loads(Path("requests.json").read_text())
+        json.loads(Path("requests.json").read_text(encoding="utf-8"))
     ):
         url = base + ("" if path == "/health" else "/api/v1") + path
         req = Request(
@@ -38,11 +38,24 @@ def run(port: int) -> None:
         with result:
             raw = result.read()
             assert result.status == code, (path, result.status, raw)
-            assert b"_revision" not in raw
+            if code == 422 and body and "_revision" in body[0]:
+                error = json.loads(raw)["detail"][0]
+                assert error["type"] == "extra_forbidden" and error["loc"] == [
+                    "body",
+                    "_revision",
+                ]
+            else:
+                assert b"_revision" not in raw
             if code == 204:
                 assert raw == b""
             else:
                 obj = json.loads(raw)
+                if i == 31:
+                    assert obj == {"id": 2, "name": "Isaac Asimov", "bio": ""}
+                if i in (35, 37):
+                    assert obj["id"] == 3 and obj["isbn"] == "123456789X"
+                if i == 38:
+                    assert [item["id"] for item in obj["items"]] == [3]
                 if i == 9:
                     assert obj["title"] == "Solaris" and obj["available"] is False
                 if i in (4, 11, 12):

@@ -198,5 +198,91 @@
     "GET",
     "/authors/1/books",
     404
+  ],
+  [
+    "GET",
+    "/authors?size=101",
+    422
+  ],
+  [
+    "GET",
+    "/authors?sort=year",
+    422
+  ],
+  [
+    "POST",
+    "/authors",
+    201,
+    {
+      "name": "  Isaac   Asimov "
+    }
+  ],
+  [
+    "PATCH",
+    "/authors/2",
+    422,
+    {
+      "bio": null
+    }
+  ],
+  [
+    "PATCH",
+    "/authors/2",
+    422,
+    {}
+  ],
+  [
+    "POST",
+    "/books",
+    404,
+    {
+      "title": "Solaris",
+      "author_id": 1,
+      "genre": "Sci-Fi",
+      "year": 1961,
+      "isbn": "9780156837505",
+      "available": true
+    }
+  ],
+  [
+    "POST",
+    "/books",
+    201,
+    {
+      "title": "Solaris",
+      "author_id": 2,
+      "genre": "Sci-Fi",
+      "year": 1961,
+      "isbn": "123456789x",
+      "available": true
+    }
+  ],
+  [
+    "PATCH",
+    "/books/3",
+    422,
+    {
+      "_revision": 3
+    }
+  ],
+  [
+    "GET",
+    "/books/3",
+    200
+  ],
+  [
+    "GET",
+    "/authors/2/books?available_only=true",
+    200
+  ],
+  [
+    "DELETE",
+    "/books/3",
+    204
+  ],
+  [
+    "DELETE",
+    "/authors/2",
+    204
   ]
 ]
