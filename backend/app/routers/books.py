@@ -1,84 +1,77 @@
-
-from fastapi import APIRouter, HTTPException, Query, status
-
-from app.repositories import books as repository
-from app.repositories import authors as author_repository
-from app.schemas.books import BookCreate, BookRead, BookUpdate
+from fastapi import APIRouter, Response
+from app.core.storage import DB, Row
+from app.schemas.common import Paging, Page
+from app.repositories import books
+from app.schemas.books import BookCreate, BookUpdate, BookRead
 
 router = APIRouter(prefix="/books", tags=["Books"])
+missing = {404: {"description": "Запись не найдена"}}
+conflict = {**missing, 409: {"description": "ISBN занят"}}
 
 
-@router.get("/", response_model=list[BookRead])
-def get_books(
-    offset: int = Query(default=0, ge=0),
-    limit: int = Query(default=10, ge=1, le=100),
+@router.get(
+    "",
+    status_code=200,
+    response_model=Page[BookRead],
+    summary="Каталог книг",
+    description="Поиск по подстроке, сортировка и пагинация. Минус перед полем означает убывание.",
+    responses={},
+)
+async def list_books(
+    db: DB,
+    p: Paging,
+    q: str = "",
+    sort: books.Sort = "id",
     genre: str | None = None,
-    year: int | None = Query(default=None, ge=1450, le=2100),
-    available: bool | None = None,
-):
-    result = repository.get_all_books()
-
-    if genre:
-        result = [
-            book for book in result
-            if book["genre"].lower() == genre.lower()
-        ]
-
-    if year is not None:
-        result = [book for book in result if book["year"] == year]
-
-    if available is not None:
-        result = [
-            book for book in result
-            if book["available"] == available
-        ]
-
-    return result[offset:offset + limit]
+    available_only: bool = False,
+) -> Row:
+    return books.search(db, p, q, genre, available_only, sort)
 
 
-@router.get("/{book_id}", response_model=BookRead)
-def get_book(book_id: int):
-    book = repository.get_book(book_id)
-
-    if book is None:
-        raise HTTPException(status_code=404, detail="Книга не найдена")
-
-    return book
-
-
-@router.post("/", response_model=BookRead, status_code=status.HTTP_201_CREATED)
-def create_book(data: BookCreate):
-    author = author_repository.get_author(data.author_id)
-
-    if author is None:
-        raise HTTPException(status_code=404, detail="Автор не найден")
-
-    return repository.create_book(data.model_dump())
+@router.get(
+    "/{id}",
+    status_code=200,
+    response_model=BookRead,
+    summary="Карточка книги",
+    description="Получить запись по идентификатору.",
+    responses=missing,
+)
+async def details(db: DB, id: int) -> Row:
+    return db.books.get(id)
 
 
-@router.put("/{book_id}", response_model=BookRead)
-def update_book(book_id: int, data: BookUpdate):
-    book = repository.get_book(book_id)
-
-    if book is None:
-        raise HTTPException(status_code=404, detail="Книга не найдена")
-
-    update_data = data.model_dump(exclude_unset=True)
-
-    if "author_id" in update_data:
-        author = author_repository.get_author(update_data["author_id"])
-
-        if author is None:
-            raise HTTPException(status_code=404, detail="Автор не найден")
-
-    return repository.update_book(book_id, update_data)
+@router.post(
+    "",
+    status_code=201,
+    response_model=BookRead,
+    summary="Создание книги",
+    description="Сервер назначает id и возвращает созданную запись.",
+    responses=conflict,
+)
+async def create(db: DB, data: BookCreate) -> Row:
+    return books.save(db, data.model_dump())
 
 
-@router.delete("/{book_id}")
-def delete_book(book_id: int):
-    deleted = repository.delete_book(book_id)
+@router.patch(
+    "/{id}",
+    status_code=200,
+    response_model=BookRead,
+    summary="Изменение книги",
+    description="Передайте только изменяемые поля. Пустой объект и null запрещены.",
+    responses=conflict,
+)
+async def update(db: DB, id: int, data: BookUpdate) -> Row:
+    return books.save(db, data.model_dump(exclude_unset=True), id)
 
-    if deleted is None:
-        raise HTTPException(status_code=404, detail="Книга не найдена")
 
-    return {"message": "Книга успешно удалена"}
+@router.delete(
+    "/{id}",
+    status_code=204,
+    response_model=None,
+    summary="Удаление книги",
+    description="Удалить по id. При успехе тело ответа пустое.",
+    responses=missing,
+)
+async def delete(db: DB, id: int) -> Response:
+    db.books.delete(id)
+    return Response(status_code=204)

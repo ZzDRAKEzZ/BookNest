@@ -1,36 +1,21 @@
+from typing import Literal
+from fastapi import HTTPException
+from app.core.storage import Store, Row, paginate
+from app.schemas.common import Pagination
 
-from app.core.storage import authors
-
-
-def get_all_authors():
-    return list(authors.values())
-
-
-def get_author(author_id: int):
-    return authors.get(author_id)
+Sort = Literal["id", "-id", "name", "-name"]
 
 
-def create_author(data: dict):
-    author_id = max(authors.keys(), default=0) + 1
-
-    author = {
-        "id": author_id,
-        **data
-    }
-
-    authors[author_id] = author
-    return author
+def search(db: Store, p: Pagination, q: str, sort: Sort) -> Row:
+    return paginate(
+        [r for r in db.authors.rows.values() if q.casefold() in r["name"].casefold()],
+        p,
+        sort,
+    )
 
 
-def update_author(author_id: int, data: dict):
-    author = authors.get(author_id)
-
-    if author is None:
-        return None
-
-    author.update(data)
-    return author
-
-
-def delete_author(author_id: int):
-    return authors.pop(author_id, None)
+def delete(db: Store, id: int) -> None:
+    db.authors.get(id)
+    if any(r["author_id"] == id for r in db.books.rows.values()):
+        raise HTTPException(409, "Сначала удалите книги автора")
+    db.authors.delete(id)
