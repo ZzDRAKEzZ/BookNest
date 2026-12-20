@@ -7,17 +7,17 @@ from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import HTMLResponse
 from importlib.resources import files
 from app.config import PREFIX
-from app.core.storage import Store
-from app.routers import authors, books
+
+from app.routers import authors, books, loans
 from typing import Literal
 
 app = FastAPI(
     title="BookNest API",
     version="1.0.0",
-    description="Создайте автора, затем книгу. Данные живут до перезапуска.",
+    description="Создайте автора, затем книгу. Данные хранятся в PostgreSQL.",
     docs_url=None,
 )
-app.state.store = Store()
+app.include_router(loans.router, prefix=PREFIX)
 app.mount("/assets", StaticFiles(directory=str(files("swagger_ui") / "static")))
 app.include_router(authors.router, prefix=PREFIX)
 app.include_router(books.router, prefix=PREFIX)

@@ -1,8 +1,8 @@
 from app.schemas.books import BookRead
 from fastapi import APIRouter, Response
-from app.core.storage import DB, Row
+from app.core.storage import DB
 from app.schemas.common import Paging, Page
-from app.repositories import authors, books
+from app.services import authors, books
 from app.schemas.authors import AuthorCreate, AuthorUpdate, AuthorRead
 
 router = APIRouter(prefix="/authors", tags=["Authors"])
@@ -18,9 +18,7 @@ conflict = {**missing, 409: {"description": "У автора есть книги
     description="Поиск по подстроке, сортировка и пагинация. Минус перед полем означает убывание.",
     responses={},
 )
-async def list_authors(
-    db: DB, p: Paging, q: str = "", sort: authors.Sort = "id"
-) -> Row:
+def list_authors(db: DB, p: Paging, q: str = "", sort: authors.Sort = "id") -> object:
     return authors.search(db, p, q, sort)
 
 
@@ -32,8 +30,8 @@ async def list_authors(
     description="Получить запись по идентификатору.",
     responses=missing,
 )
-async def details(db: DB, id: int) -> Row:
-    return db.authors.get(id)
+def details(db: DB, id: int) -> object:
+    return authors.details(db, id)
 
 
 @router.post(
@@ -44,8 +42,8 @@ async def details(db: DB, id: int) -> Row:
     description="Сервер назначает id и возвращает созданную запись.",
     responses={},
 )
-async def create(db: DB, data: AuthorCreate) -> Row:
-    return db.authors.save(data.model_dump())
+def create(db: DB, data: AuthorCreate) -> object:
+    return authors.save(db, data.model_dump())
 
 
 @router.patch(
@@ -56,8 +54,8 @@ async def create(db: DB, data: AuthorCreate) -> Row:
     description="Передайте только изменяемые поля. Пустой объект и null запрещены.",
     responses=missing,
 )
-async def update(db: DB, id: int, data: AuthorUpdate) -> Row:
-    return db.authors.save(data.model_dump(exclude_unset=True), id)
+def update(db: DB, id: int, data: AuthorUpdate) -> object:
+    return authors.save(db, data.model_dump(exclude_unset=True), id)
 
 
 @router.delete(
@@ -68,7 +66,7 @@ async def update(db: DB, id: int, data: AuthorUpdate) -> Row:
     description="Удалить по id. При успехе тело ответа пустое.",
     responses=conflict,
 )
-async def delete(db: DB, id: int) -> Response:
+def delete(db: DB, id: int) -> Response:
     authors.delete(db, id)
     return Response(status_code=204)
 
@@ -81,7 +79,7 @@ async def delete(db: DB, id: int) -> Response:
     description="Поиск по подстроке, сортировка и пагинация. Минус перед полем означает убывание.",
     responses=missing,
 )
-async def list_books(
+def list_books(
     db: DB,
     p: Paging,
     id: int,
@@ -89,6 +87,5 @@ async def list_books(
     sort: books.Sort = "id",
     genre: str | None = None,
     available_only: bool = False,
-) -> Row:
-    db.authors.get(id)
+) -> object:
     return books.search(db, p, q, genre, available_only, sort, id)

@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Response
 from app.core.storage import DB, Row
 from app.schemas.common import Paging, Page
-from app.repositories import books
+from app.services import books
 from app.schemas.books import BookCreate, BookUpdate, BookRead
 
 router = APIRouter(prefix="/books", tags=["Books"])
@@ -17,7 +17,7 @@ conflict = {**missing, 409: {"description": "ISBN занят"}}
     description="Поиск по подстроке, сортировка и пагинация. Минус перед полем означает убывание.",
     responses={},
 )
-async def list_books(
+def list_books(
     db: DB,
     p: Paging,
     q: str = "",
@@ -36,8 +36,8 @@ async def list_books(
     description="Получить запись по идентификатору.",
     responses=missing,
 )
-async def details(db: DB, id: int) -> Row:
-    return db.books.get(id)
+def details(db: DB, id: int) -> Row:
+    return books.details(db, id)
 
 
 @router.post(
@@ -48,7 +48,7 @@ async def details(db: DB, id: int) -> Row:
     description="Сервер назначает id и возвращает созданную запись.",
     responses=conflict,
 )
-async def create(db: DB, data: BookCreate) -> Row:
+def create(db: DB, data: BookCreate) -> Row:
     return books.save(db, data.model_dump())
 
 
@@ -60,7 +60,7 @@ async def create(db: DB, data: BookCreate) -> Row:
     description="Передайте только изменяемые поля. Пустой объект и null запрещены.",
     responses=conflict,
 )
-async def update(db: DB, id: int, data: BookUpdate) -> Row:
+def update(db: DB, id: int, data: BookUpdate) -> Row:
     return books.save(db, data.model_dump(exclude_unset=True), id)
 
 
@@ -72,6 +72,6 @@ async def update(db: DB, id: int, data: BookUpdate) -> Row:
     description="Удалить по id. При успехе тело ответа пустое.",
     responses=missing,
 )
-async def delete(db: DB, id: int) -> Response:
-    db.books.delete(id)
+def delete(db: DB, id: int) -> Response:
+    books.delete(db, id)
     return Response(status_code=204)

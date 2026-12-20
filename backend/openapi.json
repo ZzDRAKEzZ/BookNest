@@ -2,10 +2,58 @@
   "openapi": "3.1.0",
   "info": {
     "title": "BookNest API",
-    "description": "\u0421\u043e\u0437\u0434\u0430\u0439\u0442\u0435 \u0430\u0432\u0442\u043e\u0440\u0430, \u0437\u0430\u0442\u0435\u043c \u043a\u043d\u0438\u0433\u0443. \u0414\u0430\u043d\u043d\u044b\u0435 \u0436\u0438\u0432\u0443\u0442 \u0434\u043e \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0443\u0441\u043a\u0430.",
+    "description": "\u0421\u043e\u0437\u0434\u0430\u0439\u0442\u0435 \u0430\u0432\u0442\u043e\u0440\u0430, \u0437\u0430\u0442\u0435\u043c \u043a\u043d\u0438\u0433\u0443. \u0414\u0430\u043d\u043d\u044b\u0435 \u0445\u0440\u0430\u043d\u044f\u0442\u0441\u044f \u0432 PostgreSQL.",
     "version": "1.0.0"
   },
   "paths": {
+    "/api/v1/loans": {
+      "post": {
+        "tags": [
+          "Loans"
+        ],
+        "summary": "\u0412\u044b\u0434\u0430\u0447\u0430 \u043a\u043d\u0438\u0433\u0438",
+        "description": "\u0412\u044b\u0434\u0430\u0442\u044c \u0441\u0432\u043e\u0431\u043e\u0434\u043d\u044b\u0439 \u044d\u043a\u0437\u0435\u043c\u043f\u043b\u044f\u0440 \u043d\u0430 14 \u0434\u043d\u0435\u0439.",
+        "operationId": "issue_api_v1_loans_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoanCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoanRead"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "\u041d\u0435\u0442 \u043a\u043d\u0438\u0433\u0438 \u0438\u043b\u0438 \u0447\u0438\u0442\u0430\u0442\u0435\u043b\u044f"
+          },
+          "409": {
+            "description": "\u041d\u0435\u0442 \u044d\u043a\u0437\u0435\u043c\u043f\u043b\u044f\u0440\u043e\u0432"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/authors": {
       "get": {
         "tags": [
@@ -980,6 +1028,90 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "LoanCreate": {
+        "properties": {
+          "book_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Book Id",
+            "examples": [
+              1
+            ]
+          },
+          "user_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "User Id",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "book_id",
+          "user_id"
+        ],
+        "title": "LoanCreate"
+      },
+      "LoanRead": {
+        "properties": {
+          "book_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Book Id",
+            "examples": [
+              1
+            ]
+          },
+          "user_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "User Id",
+            "examples": [
+              1
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "issued_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Issued On"
+          },
+          "due_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Due On"
+          },
+          "returned_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Returned On"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "book_id",
+          "user_id",
+          "id",
+          "issued_on",
+          "due_on",
+          "returned_on"
+        ],
+        "title": "LoanRead"
       },
       "Page_AuthorRead_": {
         "properties": {
