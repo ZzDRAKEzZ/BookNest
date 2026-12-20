@@ -1,0 +1,10 @@
+[Unit]
+Description=BookNest PostgreSQL backup
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/booknest
+ExecStart=/usr/bin/bash /srv/booknest/ops/backup.sh
+UMask=0077
