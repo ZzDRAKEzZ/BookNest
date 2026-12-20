@@ -1,0 +1,4 @@
+uid=10001(booknest) gid=65533(nogroup) groups=65533(nogroup)
+Python 3.13.18
+alembic 1.16.2
+/usr/local/bin/python

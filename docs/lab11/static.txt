@@ -1,0 +1,10 @@
+nginx version: nginx/1.31.11
+total 32K
+-rw-r--r--    1 root     root         497 Dec  2 18:21 50x.html
+drwxr-xr-x    2 root     root        4.0K Dec 20 09:19 assets
+-rwxrwxrwx    1 root     root        9.3K Dec 20 09:19 favicon.svg
+-rwxrwxrwx    1 root     root        4.9K Dec 20 09:19 icons.svg
+-rw-r--r--    1 root     root         464 Dec 20 09:19 index.html
+total 284K
+-rw-r--r--    1 root     root        5.1K Dec 20 09:19 index-Csmy16rr.css
+-rw-r--r--    1 root     root      273.9K Dec 20 09:19 index-D8_wzboR.js

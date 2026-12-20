@@ -1,0 +1,11 @@
+REPOSITORY             TAG           SIZE
+booknest11verify-api   latest        169MB
+booknest11-api         small         202MB
+booknest11-api         standalone    372MB
+booknest11-web         standalone    29.8MB
+booknest11verify-web   latest        29.8MB
+booknest11-web         builder       594MB
+python                 3.13-slim     179MB
+node                   24-alpine     244MB
+postgres               17-alpine     439MB
+nginx                  alpine-slim   29.8MB

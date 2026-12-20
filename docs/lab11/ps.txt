@@ -1,0 +1,4 @@
+NAME                     IMAGE                  COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+booknest11verify-api-1   booknest11verify-api   "python container_st…"   api       21 seconds ago   Up 14 seconds (healthy)
+booknest11verify-db-1    postgres:17-alpine     "docker-entrypoint.s…"   db        21 seconds ago   Up 20 seconds (healthy)   5432/tcp
+booknest11verify-web-1   booknest11verify-web   "/docker-entrypoint.…"   web       21 seconds ago   Up 6 seconds (healthy)    127.0.0.1:8111->80/tcp

@@ -1,0 +1,3 @@
+/booknest-db-1 state=healthy restart=unless-stopped published={}
+/booknest-api-1 state=healthy restart=unless-stopped published={}
+/booknest-web-1 state=healthy restart=unless-stopped published={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8111"}]}

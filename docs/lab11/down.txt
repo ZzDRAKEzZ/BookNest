@@ -1,0 +1,16 @@
+ Container booknest11verify-web-1  Stopping
+ Container booknest11verify-web-1  Stopped
+ Container booknest11verify-web-1  Removing
+ Container booknest11verify-web-1  Removed
+ Container booknest11verify-api-1  Stopping
+ Container booknest11verify-api-1  Stopped
+ Container booknest11verify-api-1  Removing
+ Container booknest11verify-api-1  Removed
+ Container booknest11verify-db-1  Stopping
+ Container booknest11verify-db-1  Stopped
+ Container booknest11verify-db-1  Removing
+ Container booknest11verify-db-1  Removed
+ Network booknest11verify_default  Removing
+ Network booknest11verify_default  Removed
+DRIVER    VOLUME NAME
+local     booknest11verify_pgdata

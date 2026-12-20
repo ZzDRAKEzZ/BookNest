@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sun, 20 Dec 2026 09:25:38 GMT
+Content-Type: application/json
+Content-Length: 129
+Connection: keep-alive
+x-request-id: dfe8d996f5534642bc6737333914a36e
+
+{"id":42,"title":"The Futurological Congress","author_id":1,"genre":"Sci-Fi","year":1971,"isbn":"9780156340407","available":true}

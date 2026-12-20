@@ -1,0 +1,4 @@
+REPOSITORY                         TAG           SIZE
+booknest-api                       latest        169MB
+booknest-web                       latest        29.8MB
+postgres                           17-alpine     439MB

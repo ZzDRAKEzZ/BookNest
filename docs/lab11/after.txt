@@ -1,0 +1,10 @@
+ id |    name     |  bio
+----+-------------+--------
+  6 | Volume test | Lab 11
+(1 row)
+
+{"page":1,"size":10,"total":1,"items":[{"id":6,"name":"Volume test","bio":"Lab 11"}]}
+NAME                     IMAGE                  COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+booknest11verify-api-1   booknest11verify-api   "python container_st…"   api       54 seconds ago   Up 45 seconds (healthy)
+booknest11verify-db-1    postgres:17-alpine     "docker-entrypoint.s…"   db        59 seconds ago   Up 53 seconds (healthy)   5432/tcp
+booknest11verify-web-1   booknest11verify-web   "/docker-entrypoint.…"   web       54 seconds ago   Up 9 seconds (healthy)    127.0.0.1:8111->80/tcp
