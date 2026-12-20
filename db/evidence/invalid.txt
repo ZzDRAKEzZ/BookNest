@@ -1,0 +1,10 @@
+INSERT INTO genres(name) VALUES ('Sci-Fi');
+INSERT INTO profiles(user_id,display_name) VALUES (99999,'Missing');
+psql:invalid.sql:1: ERROR:  duplicate key value violates unique constraint "genres_name_key"
+DETAIL:  Key (name)=(Sci-Fi) already exists.
+INSERT INTO loans(book_id,user_id,due_on) VALUES (1,1,current_date-1);
+
+psql:invalid.sql:2: ERROR:  insert or update on table "profiles" violates foreign key constraint "profiles_user_id_fkey"
+DETAIL:  Key (user_id)=(99999) is not present in table "users".
+psql:invalid.sql:3: ERROR:  new row for relation "loans" violates check constraint "loans_check"
+DETAIL:  Failing row contains (21, 1, 1, 2026-12-20, 2026-12-19, null).

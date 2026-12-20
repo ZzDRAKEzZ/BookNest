@@ -1,0 +1,137 @@
+-- 1
+SELECT b.title,a.name,string_agg(g.name, ', ' ORDER BY bg.position) AS genres
+FROM books b JOIN authors a ON a.id=b.author_id
+JOIN book_genres bg ON bg.book_id=b.id JOIN genres g ON g.id=bg.genre_id
+GROUP BY b.id,a.name ORDER BY b.id LIMIT 6;
+      title       |     name      |     genres      
+------------------+---------------+-----------------
+ Solaris          | Stanislaw Lem | Sci-Fi
+ Eden             | Stanislaw Lem | Sci-Fi
+ The Invincible   | Stanislaw Lem | Sci-Fi
+ The Cyberiad     | Stanislaw Lem | Sci-Fi, Fantasy
+ Fiasco           | Stanislaw Lem | Sci-Fi
+ The Star Diaries | Stanislaw Lem | Sci-Fi
+(6 rows)
+
+-- 2
+SELECT b.title,p.display_name,l.due_on,current_date-l.due_on AS days_late
+FROM loans l JOIN books b ON b.id=l.book_id JOIN profiles p ON p.user_id=l.user_id
+WHERE returned_on IS NULL AND due_on<current_date ORDER BY due_on;
+               title                | display_name |   due_on   | days_late 
+------------------------------------+--------------+------------+-----------
+ Mansfield Park                     | Reader 3     | 2026-12-15 |         5
+ Northanger Abbey                   | Reader 4     | 2026-12-16 |         4
+ The Mysterious Island              | Reader 5     | 2026-12-17 |         3
+ Around the World in Eighty Days    | Reader 6     | 2026-12-18 |         2
+ Journey to the Center of the Earth | Reader 7     | 2026-12-19 |         1
+(5 rows)
+
+-- 3
+SELECT a.name,count(*) AS loans FROM authors a
+JOIN books b ON b.author_id=a.id JOIN loans l ON l.book_id=b.id
+GROUP BY a.id ORDER BY loans DESC,a.id LIMIT 3;
+     name      | loans 
+---------------+-------
+ Stanislaw Lem |     6
+ Jane Austen   |     6
+ Jules Verne   |     6
+(3 rows)
+
+-- 4
+SELECT email FROM users u WHERE NOT EXISTS
+(SELECT FROM loans WHERE user_id=u.id) ORDER BY u.id;
+        email         
+----------------------
+ reader9@example.org
+ reader10@example.org
+(2 rows)
+
+-- 5
+SELECT g.name,count(bg.book_id) AS titles FROM genres g
+LEFT JOIN book_genres bg ON bg.genre_id=g.id GROUP BY g.id ORDER BY titles DESC,g.id;
+   name    | titles 
+-----------+--------
+ Sci-Fi    |     13
+ Adventure |      7
+ Romance   |      6
+ Drama     |      6
+ Fantasy   |      1
+(5 rows)
+
+-- 6
+SELECT id,title,year FROM books ORDER BY year DESC,id LIMIT 5 OFFSET 5;
+ id |      title       | year 
+----+------------------+------
+  6 | The Star Diaries | 1957
+ 24 | The Star Rover   | 1915
+ 20 | Martin Eden      | 1909
+ 23 | The Iron Heel    | 1908
+ 19 | White Fang       | 1906
+(5 rows)
+
+-- 7
+SELECT b.title,b.copies-count(l.id) AS available FROM books b
+LEFT JOIN loans l ON b.id=l.book_id AND l.returned_on IS NULL
+GROUP BY b.id HAVING b.copies>count(l.id) ORDER BY b.id LIMIT 5;
+     title      | available 
+----------------+-----------
+ Solaris        |         1
+ Eden           |         1
+ The Invincible |         1
+ The Cyberiad   |         1
+ Fiasco         |         1
+(5 rows)
+
+-- 8
+SELECT p.display_name,count(*) AS borrowed FROM profiles p
+JOIN loans l ON p.user_id=l.user_id GROUP BY p.user_id ORDER BY borrowed DESC,p.user_id;
+ display_name | borrowed 
+--------------+----------
+ Reader 1     |        3
+ Reader 2     |        3
+ Reader 3     |        3
+ Reader 4     |        3
+ Reader 5     |        2
+ Reader 6     |        2
+ Reader 7     |        2
+ Reader 8     |        2
+(8 rows)
+
+-- 9
+SELECT avg(returned_on-issued_on) AS average_days FROM loans WHERE returned_on IS NOT NULL;
+    average_days    
+--------------------
+ 8.0000000000000000
+(1 row)
+
+-- 10
+SELECT title FROM books b JOIN book_genres bg ON b.id=bg.book_id
+GROUP BY b.id HAVING count(*)>1 ORDER BY b.id;
+                 title                  
+----------------------------------------
+ The Cyberiad
+ Twenty Thousand Leagues Under the Seas
+ White Fang
+(3 rows)
+
+-- 11
+SELECT DISTINCT ON (author_id) author_id,title,year FROM books ORDER BY author_id,year DESC,id;
+ author_id |        title         | year 
+-----------+----------------------+------
+         1 | Fiasco               | 1986
+         2 | Persuasion           | 1817
+         3 | Michael Strogoff     | 1876
+         4 | The Star Rover       | 1915
+         5 | The Food of the Gods | 1904
+(5 rows)
+
+-- 12
+SELECT count(*) FILTER(WHERE returned_on IS NOT NULL) AS returned,
+count(*) FILTER(WHERE returned_on IS NULL AND due_on<current_date) AS overdue,
+count(*) FILTER(WHERE returned_on IS NULL AND due_on>=current_date) AS current_loans FROM loans;
+
+ returned | overdue | current_loans 
+----------+---------+---------------
+       10 |       5 |             5
+(1 row)
+

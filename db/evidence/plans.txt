@@ -1,0 +1,73 @@
+BEGIN;
+BEGIN
+-- Synthetic workload in a rollback-only transaction.
+INSERT INTO books(author_id,title,isbn,year)
+SELECT 1+n%5,'Benchmark '||n,(9000000000000::bigint+n)::text,1900+n%120 FROM generate_series(1,30000) n;
+INSERT 0 30000
+INSERT INTO loans(book_id,user_id,issued_on,due_on,returned_on)
+SELECT n+30,1,current_date-60,current_date-1,CASE WHEN n%500<>0 THEN current_date-5 END FROM generate_series(1,30000) n;
+INSERT 0 30000
+ANALYZE books;
+ANALYZE
+ANALYZE loans;
+ANALYZE
+\ir measure.sql
+EXPLAIN ANALYZE SELECT id,year FROM books WHERE author_id=3 ORDER BY year DESC,id LIMIT 10;
+                                                    QUERY PLAN                                                     
+-------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=786.21..786.23 rows=10 width=8) (actual time=6.479..6.483 rows=10 loops=1)
+   ->  Sort  (cost=786.21..801.23 rows=6008 width=8) (actual time=6.477..6.478 rows=10 loops=1)
+         Sort Key: year DESC, id
+         Sort Method: top-N heapsort  Memory: 25kB
+         ->  Seq Scan on books  (cost=0.00..656.38 rows=6008 width=8) (actual time=0.038..5.344 rows=6006 loops=1)
+               Filter: (author_id = 3)
+               Rows Removed by Filter: 24024
+ Planning Time: 5.025 ms
+ Execution Time: 6.523 ms
+(9 rows)
+
+EXPLAIN ANALYZE SELECT book_id FROM loans WHERE returned_on IS NULL AND due_on<current_date ORDER BY due_on;
+
+                                               QUERY PLAN                                                
+---------------------------------------------------------------------------------------------------------
+ Sort  (cost=644.45..644.62 rows=70 width=8) (actual time=3.341..3.345 rows=65 loops=1)
+   Sort Key: due_on
+   Sort Method: quicksort  Memory: 26kB
+   ->  Seq Scan on loans  (cost=0.00..642.30 rows=70 width=8) (actual time=0.025..3.296 rows=65 loops=1)
+         Filter: ((returned_on IS NULL) AND (due_on < CURRENT_DATE))
+         Rows Removed by Filter: 29955
+ Planning Time: 3.765 ms
+ Execution Time: 3.378 ms
+(8 rows)
+
+\ir indexes.sql
+CREATE INDEX ix_catalog ON books (author_id, year DESC, id);
+CREATE INDEX
+CREATE INDEX ix_overdue ON loans (due_on) WHERE returned_on IS NULL;
+
+CREATE INDEX
+\ir measure.sql
+EXPLAIN ANALYZE SELECT id,year FROM books WHERE author_id=3 ORDER BY year DESC,id LIMIT 10;
+                                                             QUERY PLAN                                                             
+------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.29..2.45 rows=10 width=8) (actual time=0.268..0.278 rows=10 loops=1)
+   ->  Index Only Scan using ix_catalog on books  (cost=0.29..1301.46 rows=6008 width=8) (actual time=0.266..0.275 rows=10 loops=1)
+         Index Cond: (author_id = 3)
+         Heap Fetches: 10
+ Planning Time: 2.458 ms
+ Execution Time: 0.550 ms
+(6 rows)
+
+EXPLAIN ANALYZE SELECT book_id FROM loans WHERE returned_on IS NULL AND due_on<current_date ORDER BY due_on;
+
+                                                     QUERY PLAN                                                      
+---------------------------------------------------------------------------------------------------------------------
+ Index Scan using ix_overdue on loans  (cost=0.14..13.84 rows=70 width=8) (actual time=0.065..0.126 rows=65 loops=1)
+   Index Cond: (due_on < CURRENT_DATE)
+ Planning Time: 3.510 ms
+ Execution Time: 0.151 ms
+(4 rows)
+
+ROLLBACK;
+
+ROLLBACK
