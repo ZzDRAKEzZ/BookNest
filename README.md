@@ -1,3 +1,39 @@
+# BookNest · ЛР 11
+
+## Запуск в Docker
+
+Нужны Docker Engine с Compose v2 или Docker Desktop в режиме Linux containers. Из корня BookNest скопируйте .env.example в .env, задайте два независимых случайных значения для POSTGRES_PASSWORD и SECRET_KEY (не менее 32 символов). Локальная сборка не требует установки Node, Python или PostgreSQL на хост. В Bash с OpenSSL на новой копии можно создать .env и запустить стек двумя командами:
+
+```bash
+( set -C; umask 077; sed -e "s/^SECRET_KEY=$/SECRET_KEY=$(openssl rand -hex 48)/" -e "s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=$(openssl rand -hex 24)/" .env.example > .env )
+docker compose up -d --build
+```
+
+На Windows с установленным Docker Desktop можно создать .env в редакторе и выполнить docker compose up -d --build в PowerShell. При использовании Docker Engine в Ubuntu WSL выполняйте команды в терминале Ubuntu с доступом к Docker. Проверка готовности — docker compose ps. Откройте http://127.0.0.1:8111/books/42 после перехода всех сервисов в healthy.
+
+| Переменная | Назначение |
+|---|---|
+| POSTGRES_DB, POSTGRES_USER | Имя БД и пользователь при инициализации тома |
+| POSTGRES_PASSWORD | Пароль PostgreSQL. Не менять для уже созданного тома без смены пароля в самой БД |
+| SECRET_KEY | Секрет подписи JWT, от 32 символов |
+| API_PORT | Внутренний порт API, общий для Uvicorn и Nginx |
+| WEB_BIND, WEB_PORT | Адрес и единственный опубликованный порт, по умолчанию 127.0.0.1 и 8111 |
+| ACCESS_SECONDS | Срок access JWT в секундах, 1–1800 |
+| COOKIE_SECURE | false для локального HTTP, true за HTTPS |
+| CORS_ORIGINS | JSON-массив разрешённых origin, по умолчанию [] для одного источника |
+| SEED_DEMO | true для автоматической загрузки каталога в новую БД, включая издание 42 |
+
+Внутри сети Compose PostgreSQL доступен как db:5432, API слушает все интерфейсы контейнера и доступен как api на API_PORT. Ни один из этих портов не публикуется на хосте. Контейнер API запускает Alembic перед Uvicorn. Сервис web использует встроенный DNS Docker и раздаёт собранные файлы React через Nginx. Переменные из следующих разделов нужны только для запуска без контейнеров.
+
+### Проверка 
+Выполните docker compose images и docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "\dt"'. Для выдачи зарегистрируйтесь через /register. Для управления каталогом зарегистрируйте второй адрес, выполните docker compose exec api python manage_role.py staff@example.org librarian со своим адресом и войдите повторно. 
+
+Для проверки сохранности создайте запись, выполните docker compose down и docker compose up -d. Войдите снова и проверьте запись. Данные находятся в именованном томе pgdata. Команда docker compose down -v удаляет том и записи без восстановления. Используйте её только для отдельной одноразовой демонстрации. Не меняйте имя проекта между остановкой и запуском.
+
+### Проверки Pull Request
+.github/workflows/ci.yml запускает Oxlint, Vitest, сборку Vite, Ruff, pytest с отдельным PostgreSQL, сборку Compose, проверку /books/42 и API, а также размера web. Журналы локального запуска — docs/lab11.
+
+
 # BookNest · ЛР 10
 
 ## Стек

@@ -5,21 +5,13 @@ from pathlib import Path
 
 from alembic import command
 from alembic.config import Config
-from sqlalchemy import URL, create_engine, inspect
+from sqlalchemy import inspect
 import uvicorn
 
 
 def start() -> None:
-    url = URL.create(
-        "postgresql+psycopg",
-        username=os.environ["POSTGRES_USER"],
-        password=os.environ["POSTGRES_PASSWORD"],
-        host=os.environ["DB_HOST"],
-        port=int(os.environ["DB_PORT"]),
-        database=os.environ["POSTGRES_DB"],
-    )
-    os.environ["DATABASE_URL"] = url.render_as_string(hide_password=False)
-    engine = create_engine(url)
+    from app.core.storage import engine
+
     fresh = not inspect(engine).has_table("alembic_version")
     command.upgrade(Config("alembic.ini"), "head")
     print("Alembic: upgrade head OK")
