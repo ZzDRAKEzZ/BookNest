@@ -1,0 +1,209 @@
+lazy 5 books: 12 SQL statements
+01 | SELECT books.id, books.author_id, books.title, books.isbn, books.year, books.copies 
+FROM books ORDER BY books.id 
+ LIMIT %(param_1)s::INTEGER
+02 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+03 | SELECT genres.id AS genres_id, genres.name AS genres_name 
+FROM genres 
+WHERE genres.id = %(pk_1)s::INTEGER
+04 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+05 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+06 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+07 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+08 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+09 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+10 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+11 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+12 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+lazy 20 books: 45 SQL statements
+01 | SELECT books.id, books.author_id, books.title, books.isbn, books.year, books.copies 
+FROM books ORDER BY books.id 
+ LIMIT %(param_1)s::INTEGER
+02 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+03 | SELECT genres.id AS genres_id, genres.name AS genres_name 
+FROM genres 
+WHERE genres.id = %(pk_1)s::INTEGER
+04 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+05 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+06 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+07 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+08 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+09 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+10 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+11 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+12 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+13 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+14 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+15 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+16 | SELECT genres.id AS genres_id, genres.name AS genres_name 
+FROM genres 
+WHERE genres.id = %(pk_1)s::INTEGER
+17 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+18 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+19 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+20 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+21 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+22 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+23 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+24 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+25 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+26 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+27 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+28 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+29 | SELECT genres.id AS genres_id, genres.name AS genres_name 
+FROM genres 
+WHERE genres.id = %(pk_1)s::INTEGER
+30 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+31 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+32 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+33 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+34 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+35 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+36 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+37 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+38 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+39 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+40 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+41 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+42 | SELECT genres.id AS genres_id, genres.name AS genres_name 
+FROM genres 
+WHERE genres.id = %(pk_1)s::INTEGER
+43 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+44 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id ORDER BY book_genres.position
+45 | SELECT loans.id AS loans_id, loans.book_id AS loans_book_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE %(param_1)s::INTEGER = loans.book_id
+selectinload 5 books: 5 SQL statements
+01 | SELECT count(*) AS count_1 
+FROM (SELECT books.id AS id, books.author_id AS author_id, books.title AS title, books.isbn AS isbn, books.year AS year, books.copies AS copies 
+FROM books 
+WHERE (books.title ILIKE '%%' || %(title_1)s::VARCHAR || '%%' ESCAPE '/')) AS anon_1
+02 | SELECT books.id, books.author_id, books.title, books.isbn, books.year, books.copies 
+FROM books 
+WHERE (books.title ILIKE '%%' || %(title_1)s::VARCHAR || '%%' ESCAPE '/') ORDER BY books.id, books.id 
+ LIMIT %(param_1)s::INTEGER OFFSET %(param_2)s::INTEGER
+03 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE book_genres.book_id IN (%(primary_keys_1)s::INTEGER, %(primary_keys_2)s::INTEGER, %(primary_keys_3)s::INTEGER, %(primary_keys_4)s::INTEGER, %(primary_keys_5)s::INTEGER) ORDER BY book_genres.position
+04 | SELECT loans.book_id AS loans_book_id, loans.id AS loans_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE loans.book_id IN (%(primary_keys_1)s::INTEGER, %(primary_keys_2)s::INTEGER, %(primary_keys_3)s::INTEGER, %(primary_keys_4)s::INTEGER, %(primary_keys_5)s::INTEGER) AND loans.returned_on IS NULL
+05 | SELECT genres.id AS genres_id, genres.name AS genres_name 
+FROM genres 
+WHERE genres.id IN (%(primary_keys_1)s::INTEGER, %(primary_keys_2)s::INTEGER)
+selectinload 20 books: 5 SQL statements
+01 | SELECT count(*) AS count_1 
+FROM (SELECT books.id AS id, books.author_id AS author_id, books.title AS title, books.isbn AS isbn, books.year AS year, books.copies AS copies 
+FROM books 
+WHERE (books.title ILIKE '%%' || %(title_1)s::VARCHAR || '%%' ESCAPE '/')) AS anon_1
+02 | SELECT books.id, books.author_id, books.title, books.isbn, books.year, books.copies 
+FROM books 
+WHERE (books.title ILIKE '%%' || %(title_1)s::VARCHAR || '%%' ESCAPE '/') ORDER BY books.id, books.id 
+ LIMIT %(param_1)s::INTEGER OFFSET %(param_2)s::INTEGER
+03 | SELECT book_genres.book_id AS book_genres_book_id, book_genres.genre_id AS book_genres_genre_id, book_genres.position AS book_genres_position 
+FROM book_genres 
+WHERE book_genres.book_id IN (%(primary_keys_1)s::INTEGER, %(primary_keys_2)s::INTEGER, %(primary_keys_3)s::INTEGER, %(primary_keys_4)s::INTEGER, %(primary_keys_5)s::INTEGER, %(primary_keys_6)s::INTEGER, %(primary_keys_7)s::INTEGER, %(primary_keys_8)s::INTEGER, %(primary_keys_9)s::INTEGER, %(primary_keys_10)s::INTEGER, %(primary_keys_11)s::INTEGER, %(primary_keys_12)s::INTEGER, %(primary_keys_13)s::INTEGER, %(primary_keys_14)s::INTEGER, %(primary_keys_15)s::INTEGER, %(primary_keys_16)s::INTEGER, %(primary_keys_17)s::INTEGER, %(primary_keys_18)s::INTEGER, %(primary_keys_19)s::INTEGER, %(primary_keys_20)s::INTEGER) ORDER BY book_genres.position
+04 | SELECT loans.book_id AS loans_book_id, loans.id AS loans_id, loans.user_id AS loans_user_id, loans.issued_on AS loans_issued_on, loans.due_on AS loans_due_on, loans.returned_on AS loans_returned_on 
+FROM loans 
+WHERE loans.book_id IN (%(primary_keys_1)s::INTEGER, %(primary_keys_2)s::INTEGER, %(primary_keys_3)s::INTEGER, %(primary_keys_4)s::INTEGER, %(primary_keys_5)s::INTEGER, %(primary_keys_6)s::INTEGER, %(primary_keys_7)s::INTEGER, %(primary_keys_8)s::INTEGER, %(primary_keys_9)s::INTEGER, %(primary_keys_10)s::INTEGER, %(primary_keys_11)s::INTEGER, %(primary_keys_12)s::INTEGER, %(primary_keys_13)s::INTEGER, %(primary_keys_14)s::INTEGER, %(primary_keys_15)s::INTEGER, %(primary_keys_16)s::INTEGER, %(primary_keys_17)s::INTEGER, %(primary_keys_18)s::INTEGER, %(primary_keys_19)s::INTEGER, %(primary_keys_20)s::INTEGER) AND loans.returned_on IS NULL
+05 | SELECT genres.id AS genres_id, genres.name AS genres_name 
+FROM genres 
+WHERE genres.id IN (%(primary_keys_1)s::INTEGER, %(primary_keys_2)s::INTEGER, %(primary_keys_3)s::INTEGER, %(primary_keys_4)s::INTEGER, %(primary_keys_5)s::INTEGER)

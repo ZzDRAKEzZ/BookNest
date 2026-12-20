@@ -1,4 +1,4 @@
-from sqlalchemy import select, func
+from sqlalchemy import select, func, Select
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy.dialects.postgresql import insert
 from app.models import Author, Book, BookGenre, Genre, User, Loan
@@ -21,7 +21,13 @@ def options() -> tuple:
     )
 
 
-def page(db: Session, stmt, model, p: Pagination, sort: str) -> tuple:
+def page(
+    db: Session,
+    stmt: Select,
+    model: type[Book] | type[Author],
+    p: Pagination,
+    sort: str,
+) -> tuple:
     total = db.scalar(select(func.count()).select_from(stmt.subquery()))
     col = getattr(model, sort.lstrip("-"))
     stmt = (

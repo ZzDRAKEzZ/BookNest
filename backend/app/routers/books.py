@@ -70,7 +70,7 @@ def update(db: DB, id: int, data: BookUpdate) -> Row:
     response_model=None,
     summary="Удаление книги",
     description="Удалить по id. При успехе тело ответа пустое.",
-    responses=missing,
+    responses={**missing, 409: {"description": "У книги есть история выдач"}},
 )
 def delete(db: DB, id: int) -> Response:
     books.delete(db, id)

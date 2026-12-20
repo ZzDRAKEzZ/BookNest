@@ -1,0 +1,8 @@
+POST /loans {"book_id": 21, "user_id": 1} 201 {"book_id":21,"user_id":1,"id":21,"issued_on":"2026-12-20","due_on":"2027-01-03","returned_on":null}
+POST /loans {"book_id": 21, "user_id": 2} 409 {"detail":"Нет свободных экземпляров"}
+GET /books/ 21 200 {'id': 21, 'title': 'The Sea-Wolf', 'author_id': 4, 'genre': 'Drama', 'year': 1904, 'isbn': '9780000000021', 'available': False}
+ book_id | active 
+---------+--------
+      21 |      1
+(1 row)
+

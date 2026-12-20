@@ -1,0 +1,71 @@
+table_name|column_name|data_type|is_nullable|column_default|is_identity
+authors|id|integer|NO||YES
+authors|name|character varying|NO||NO
+authors|bio|character varying|NO|''::character varying|NO
+book_genres|book_id|integer|NO||NO
+book_genres|genre_id|integer|NO||NO
+book_genres|position|integer|NO|1|NO
+books|id|integer|NO||YES
+books|author_id|integer|NO||NO
+books|title|character varying|NO||NO
+books|isbn|character varying|NO||NO
+books|year|integer|NO||NO
+books|copies|integer|NO|1|NO
+genres|id|integer|NO||YES
+genres|name|character varying|NO||NO
+loans|id|integer|NO||YES
+loans|book_id|integer|NO||NO
+loans|user_id|integer|NO||NO
+loans|issued_on|date|NO|CURRENT_DATE|NO
+loans|due_on|date|NO||NO
+loans|returned_on|date|YES||NO
+profiles|user_id|integer|NO||NO
+profiles|display_name|character varying|NO||NO
+users|id|integer|NO||YES
+users|email|character varying|NO||NO
+(24 rows)
+conrelid|conname|pg_get_constraintdef
+authors|authors_name_check|CHECK ((length(TRIM(BOTH FROM name)) >= 2))
+authors|authors_pkey|PRIMARY KEY (id)
+book_genres|book_genres_book_id_fkey|FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE CASCADE
+book_genres|book_genres_book_id_position_key|UNIQUE (book_id, "position")
+book_genres|book_genres_genre_id_fkey|FOREIGN KEY (genre_id) REFERENCES genres(id) ON DELETE RESTRICT
+book_genres|book_genres_pkey|PRIMARY KEY (book_id, genre_id)
+book_genres|book_genres_position_check|CHECK (("position" > 0))
+books|books_author_id_fkey|FOREIGN KEY (author_id) REFERENCES authors(id) ON DELETE RESTRICT
+books|books_copies_check|CHECK ((copies >= 0))
+books|books_isbn_check|CHECK (((isbn)::text ~ '^([0-9]{9}[0-9X]|[0-9]{13})$'::text))
+books|books_isbn_key|UNIQUE (isbn)
+books|books_pkey|PRIMARY KEY (id)
+books|books_title_check|CHECK ((TRIM(BOTH FROM title) <> ''::text))
+books|books_year_check|CHECK (((year >= 1450) AND (year <= 2100)))
+genres|genres_name_check|CHECK ((TRIM(BOTH FROM name) <> ''::text))
+genres|genres_name_key|UNIQUE (name)
+genres|genres_pkey|PRIMARY KEY (id)
+loans|loans_book_id_fkey|FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE RESTRICT
+loans|loans_check|CHECK ((due_on > issued_on))
+loans|loans_check1|CHECK (((returned_on IS NULL) OR (returned_on >= issued_on)))
+loans|loans_pkey|PRIMARY KEY (id)
+loans|loans_user_id_fkey|FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+profiles|profiles_display_name_check|CHECK ((TRIM(BOTH FROM display_name) <> ''::text))
+profiles|profiles_pkey|PRIMARY KEY (user_id)
+profiles|profiles_user_id_fkey|FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+users|users_email_check|CHECK ((POSITION(('@'::text) IN (email)) > 1))
+users|users_email_key|UNIQUE (email)
+users|users_pkey|PRIMARY KEY (id)
+(28 rows)
+indexdef
+CREATE UNIQUE INDEX authors_pkey ON public.authors USING btree (id)
+CREATE UNIQUE INDEX book_genres_book_id_position_key ON public.book_genres USING btree (book_id, "position")
+CREATE UNIQUE INDEX book_genres_pkey ON public.book_genres USING btree (book_id, genre_id)
+CREATE UNIQUE INDEX books_isbn_key ON public.books USING btree (isbn)
+CREATE UNIQUE INDEX books_pkey ON public.books USING btree (id)
+CREATE UNIQUE INDEX genres_name_key ON public.genres USING btree (name)
+CREATE UNIQUE INDEX genres_pkey ON public.genres USING btree (id)
+CREATE INDEX ix_catalog ON public.books USING btree (author_id, year DESC, id)
+CREATE INDEX ix_overdue ON public.loans USING btree (due_on) WHERE (returned_on IS NULL)
+CREATE UNIQUE INDEX loans_pkey ON public.loans USING btree (id)
+CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (user_id)
+CREATE UNIQUE INDEX users_email_key ON public.users USING btree (email)
+CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)
+(13 rows)

@@ -56,6 +56,10 @@ def verify(base: str) -> None:
 
 
 if __name__ == "__main__":
+    import os
+
+    if not os.getenv("DATABASE_URL", "").split("/")[-1].startswith("lab8test"):
+        raise SystemExit("Use a fresh migrated lab8test database via DATABASE_URL")
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
