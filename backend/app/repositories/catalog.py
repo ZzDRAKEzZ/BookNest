@@ -114,3 +114,7 @@ def set_genre(db: Session, item: Book, name: str) -> None:
 
 def isbn_owner(db: Session, isbn: str) -> int | None:
     return db.scalar(select(Book.id).where(Book.isbn == isbn))
+
+
+def genre_names(db: Session) -> list[str]:
+    return list(db.scalars(select(Genre.name).order_by(Genre.name)))

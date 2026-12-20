@@ -5,7 +5,7 @@ from fastapi.responses import HTMLResponse
 from importlib.resources import files
 from app.config import PREFIX
 
-from app.routers import authors, books, loans, auth
+from app.routers import authors, books, loans, auth, genres
 from app.core.web import configure
 from typing import Literal
 
@@ -16,6 +16,7 @@ app = FastAPI(
     docs_url=None,
 )
 configure(app)
+app.include_router(genres.router, prefix=PREFIX)
 app.include_router(auth.router)
 app.include_router(loans.router)
 app.include_router(loans.router, prefix=PREFIX)
