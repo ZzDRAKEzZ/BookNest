@@ -76,6 +76,20 @@ class BookGenre(Base):
 
 
 class User(Base):
+    role: Mapped[str] = mapped_column(
+        String(16),
+        CheckConstraint("role IN ('member','librarian')"),
+        server_default="member",
+    )
+    password_hash: Mapped[str | None] = mapped_column(String(128))
+    is_active: Mapped[bool] = mapped_column(server_default=text("false"))
+    __table_args__ = (
+        CheckConstraint(
+            "NOT is_active OR password_hash IS NOT NULL", name="active_hash"
+        ),
+        Index("ux_email_lower", text("lower(email)"), unique=True),
+    )
+
     __tablename__ = "users"
     id: Mapped[int] = mapped_column(Identity(), primary_key=True)
     email: Mapped[str] = mapped_column(
