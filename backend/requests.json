@@ -1,0 +1,202 @@
+[
+  [
+    "GET",
+    "/health",
+    200
+  ],
+  [
+    "POST",
+    "/authors",
+    201,
+    {
+      "name": "Stanislaw Lem",
+      "bio": "Writer"
+    }
+  ],
+  [
+    "GET",
+    "/authors/1",
+    200
+  ],
+  [
+    "PATCH",
+    "/authors/1",
+    200,
+    {
+      "bio": "Novelist"
+    }
+  ],
+  [
+    "GET",
+    "/authors?q=lem&page=1&size=1&sort=-name",
+    200
+  ],
+  [
+    "POST",
+    "/books",
+    201,
+    {
+      "title": "Solaris",
+      "author_id": 1,
+      "genre": "Sci-Fi",
+      "year": 1961,
+      "isbn": "9780156837505",
+      "available": true
+    }
+  ],
+  [
+    "POST",
+    "/books",
+    409,
+    {
+      "title": "Solaris",
+      "author_id": 1,
+      "genre": "Sci-Fi",
+      "year": 1961,
+      "isbn": "9780156837505",
+      "available": true
+    }
+  ],
+  [
+    "POST",
+    "/books",
+    422,
+    {
+      "title": "Solaris",
+      "author_id": 1,
+      "genre": "Sci-Fi",
+      "year": 1200,
+      "isbn": "9780156837505",
+      "available": true
+    }
+  ],
+  [
+    "GET",
+    "/books/1",
+    200
+  ],
+  [
+    "PATCH",
+    "/books/1",
+    200,
+    {
+      "available": false
+    }
+  ],
+  [
+    "POST",
+    "/books",
+    201,
+    {
+      "title": "Eden",
+      "author_id": 1,
+      "genre": "Sci-Fi",
+      "year": 1959,
+      "isbn": "123456789X",
+      "available": true
+    }
+  ],
+  [
+    "GET",
+    "/books?q=ed&genre=sci-fi&available_only=true&sort=-year",
+    200
+  ],
+  [
+    "GET",
+    "/authors/1/books?size=1&page=2&sort=year",
+    200
+  ],
+  [
+    "PATCH",
+    "/books/2",
+    409,
+    {
+      "isbn": "9780156837505"
+    }
+  ],
+  [
+    "PATCH",
+    "/books/2",
+    422,
+    {}
+  ],
+  [
+    "PATCH",
+    "/books/2",
+    422,
+    {
+      "title": null
+    }
+  ],
+  [
+    "DELETE",
+    "/authors/1",
+    409
+  ],
+  [
+    "GET",
+    "/books?page=0",
+    422
+  ],
+  [
+    "GET",
+    "/books?sort=bad",
+    422
+  ],
+  [
+    "DELETE",
+    "/books/1",
+    204
+  ],
+  [
+    "DELETE",
+    "/books/2",
+    204
+  ],
+  [
+    "DELETE",
+    "/authors/1",
+    204
+  ],
+  [
+    "GET",
+    "/books/1",
+    404
+  ],
+  [
+    "DELETE",
+    "/books/1",
+    404
+  ],
+  [
+    "PATCH",
+    "/books/1",
+    404,
+    {
+      "year": 2000
+    }
+  ],
+  [
+    "GET",
+    "/authors/1",
+    404
+  ],
+  [
+    "DELETE",
+    "/authors/1",
+    404
+  ],
+  [
+    "PATCH",
+    "/authors/1",
+    404,
+    {
+      "bio": "text"
+    }
+  ],
+  [
+    "GET",
+    "/authors/1/books",
+    404
+  ]
+]
