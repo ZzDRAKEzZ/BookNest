@@ -1,0 +1,9 @@
+REPOSITORY                         TAG           SIZE
+booknest11-before-booknest-react   compare       29.8MB
+booknest11-before-backend          compare       169MB
+booknest11verify-api               latest        169MB
+booknest11-api                     small         202MB
+booknest11-api                     standalone    372MB
+booknest11-web                     standalone    29.8MB
+booknest11verify-web               latest        29.8MB
+booknest11-web                     builder       594MB

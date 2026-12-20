@@ -1,0 +1,12 @@
+api-1  | Alembic: upgrade head OK
+api-1  | Demo catalog loaded once
+api-1  | INFO:     Started server process [1]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     request_id=80b96e1568bb4ee399f30e2a5c7ce9e4 GET /health 200 0.73 ms
+api-1  | INFO:     172.18.0.3:38746 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.3:35480 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     request_id=39b54f11c1aa415cb91df9f9a2e117a4 GET /health 200 1.04 ms
+api-1  | INFO:     172.18.0.4:57892 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     request_id=6a99ed1ac63b40dcbb6b9ee020cdf9ad GET /health 200 0.42 ms

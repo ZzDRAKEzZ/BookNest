@@ -1,0 +1,24 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sun, 20 Dec 2026 09:25:38 GMT
+Content-Type: text/html
+Content-Length: 464
+Last-Modified: Sun, 20 Dec 2026 09:19:15 GMT
+Connection: keep-alive
+ETag: "6b279d93-1d0"
+Accept-Ranges: bytes
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>booknest-react</title>
+    <script type="module" crossorigin src="/assets/index-D8_wzboR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Csmy16rr.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

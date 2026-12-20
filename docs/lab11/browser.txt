@@ -1,0 +1,15 @@
+HTTP 200  http://127.0.0.1:8111/books/42
+HTTP 401  http://127.0.0.1:8111/auth/refresh
+HTTP 200  http://127.0.0.1:8111/api/v1/books/42
+HTTP 200  http://127.0.0.1:8111/books/42
+HTTP 401  http://127.0.0.1:8111/auth/refresh
+HTTP 200  http://127.0.0.1:8111/api/v1/books/42
+HTTP 401  http://127.0.0.1:8111/auth/refresh
+HTTP 200  http://127.0.0.1:8111/library
+HTTP 401  http://127.0.0.1:8111/auth/refresh
+HTTP 200  http://127.0.0.1:8111/register
+HTTP 401  http://127.0.0.1:8111/auth/refresh
+HTTP 401  http://127.0.0.1:8111/auth/refresh
+HTTP 200  http://127.0.0.1:8111/docs
+HTTP 200  http://127.0.0.1:8111/openapi.json
+HTTP 200  http://127.0.0.1:8111/api/v1/books/42

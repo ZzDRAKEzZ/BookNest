@@ -1,0 +1,9 @@
+ id |           title            | year
+----+----------------------------+------
+ 42 | The Futurological Congress | 1971
+(1 row)
+
+ total_books
+-------------
+          31
+(1 row)

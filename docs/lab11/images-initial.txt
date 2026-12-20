@@ -1,0 +1,4 @@
+CONTAINER                REPOSITORY             TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+booknest11verify-api-1   booknest11verify-api   latest              linux/amd64         41de39eec241        88.5MB              2 minutes ago
+booknest11verify-db-1    postgres               17-alpine           linux/amd64         84962f84a57f        120MB               4 minutes ago
+booknest11verify-web-1   booknest11verify-web   latest              linux/amd64         dd35d70aa69b        8.39MB              2 minutes ago
