@@ -5,7 +5,7 @@ from starlette.middleware.base import RequestResponseEndpoint
 from fastapi.staticfiles import StaticFiles
 from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import HTMLResponse
-from swagger_ui_bundle import swagger_ui_path
+from importlib.resources import files
 from app.config import PREFIX
 from app.core.storage import Store
 from app.routers import authors, books
@@ -18,7 +18,7 @@ app = FastAPI(
     docs_url=None,
 )
 app.state.store = Store()
-app.mount("/assets", StaticFiles(directory=swagger_ui_path))
+app.mount("/assets", StaticFiles(directory=str(files("swagger_ui") / "static")))
 app.include_router(authors.router, prefix=PREFIX)
 app.include_router(books.router, prefix=PREFIX)
 
