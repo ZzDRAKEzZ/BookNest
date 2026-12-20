@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=(".env", ".env.lab9"), extra="ignore")
     database_url: str
 
 

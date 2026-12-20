@@ -1,3 +1,5 @@
+from app.core.access import require_role
+from fastapi import Depends
 from fastapi import APIRouter, Response
 from app.core.storage import DB, Row
 from app.schemas.common import Paging, Page
@@ -42,6 +44,7 @@ def details(db: DB, id: int) -> Row:
 
 @router.post(
     "",
+    dependencies=[Depends(require_role("librarian"))],
     status_code=201,
     response_model=BookRead,
     summary="Создание книги",
@@ -54,6 +57,7 @@ def create(db: DB, data: BookCreate) -> Row:
 
 @router.patch(
     "/{id}",
+    dependencies=[Depends(require_role("librarian"))],
     status_code=200,
     response_model=BookRead,
     summary="Изменение книги",
@@ -66,6 +70,7 @@ def update(db: DB, id: int, data: BookUpdate) -> Row:
 
 @router.delete(
     "/{id}",
+    dependencies=[Depends(require_role("librarian"))],
     status_code=204,
     response_model=None,
     summary="Удаление книги",

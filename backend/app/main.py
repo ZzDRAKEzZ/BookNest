@@ -8,7 +8,8 @@ from fastapi.responses import HTMLResponse
 from importlib.resources import files
 from app.config import PREFIX
 
-from app.routers import authors, books, loans
+from app.routers import authors, books, loans, auth
+from app.core.web import configure
 from typing import Literal
 
 app = FastAPI(
@@ -17,6 +18,9 @@ app = FastAPI(
     description="Создайте автора, затем книгу. Данные хранятся в PostgreSQL.",
     docs_url=None,
 )
+configure(app)
+app.include_router(auth.router)
+app.include_router(loans.router)
 app.include_router(loans.router, prefix=PREFIX)
 app.mount("/assets", StaticFiles(directory=str(files("swagger_ui") / "static")))
 app.include_router(authors.router, prefix=PREFIX)

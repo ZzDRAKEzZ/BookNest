@@ -22,3 +22,11 @@ def issue(db: Session, book_id: int, user_id: int) -> Loan:
         )
         repo.persist(db, loan)
         return loan
+
+
+def return_book(db: Session, item: Loan) -> Loan:
+    with transaction(db):
+        if item.returned_on is not None:
+            raise HTTPException(409, "Книга уже возвращена")
+        item.returned_on = date.today()
+        return item

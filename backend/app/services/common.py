@@ -13,10 +13,12 @@ def required[T](value: T | None) -> T:
 
 @contextmanager
 def transaction(db: Session) -> Iterator[None]:
+    # Authentication can already have started the request transaction.
     try:
-        with db.begin():
-            yield
+        yield
+        db.commit()
     except IntegrityError as exc:
+        db.rollback()
         key = exc.orig.diag.constraint_name
         raise HTTPException(
             409,
@@ -24,3 +26,6 @@ def transaction(db: Session) -> Iterator[None]:
             if key == "books_isbn_key"
             else "Связанные записи препятствуют операции",
         ) from exc
+    except Exception:
+        db.rollback()
+        raise
